@@ -1,0 +1,17 @@
+=== Experiment 20: Zicond vs Baseline ===
+Date: CST 2026年03月04日 星期三 19时32分25秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Zicond:   rv64gcv_zicond_zicsr_zifencei_zihintpause_zvl256b
+Zicond instructions emitted: 31110
+
+SF     Baseline(s)        Zicond(s)          Speedup   
+---    -----------        ---------          -------   
+SF1    31.483132          31.930234          .9859x    
+SF3    68.831639          69.261336          .9937x    
+SF10   180.711474         183.399455         .9853x    
+
+Per-query analysis for conditional-heavy queries:
+  Q1   baseline=.431831    zicond=.443589    speedup=.9734x
+  Q6   baseline=.433544    zicond=.439587    speedup=.9862x
+  Q12  baseline=.426195    zicond=.427061    speedup=.9979x
+  Q14  baseline=.526903    zicond=.529712    speedup=.9946x

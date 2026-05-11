@@ -1,0 +1,58 @@
+SpacemiT K3 X100/A100 UnixBench 综合评分
+测试日期: 2026-03-16
+工具: byte-unixbench v6.0.0 (源码编译, -std=gnu89 兼容 GCC 15.2)
+测试配置: -i 3 (3次迭代)
+
+=== X100 1C (taskset -c 0, single core) ===
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0   20543219.1   1760.3
+Double-Precision Whetstone                       55.0       3748.3    681.5
+Execl Throughput                                 43.0       1874.2    435.9
+File Copy 1024 bufsize 2000 maxblocks          3960.0     427107.0   1078.6
+File Copy 256 bufsize 500 maxblocks            1655.0     148127.0    895.0
+File Copy 4096 bufsize 8000 maxblocks          5800.0    1193136.0   2057.1
+Pipe Throughput                               12440.0     811294.9    652.2
+Pipe-based Context Switching                   4000.0     141011.3    352.5
+Process Creation                                126.0       4258.3    338.0
+Shell Scripts (1 concurrent)                     42.4       1554.9    366.7
+Shell Scripts (8 concurrent)                      6.0        199.1    331.9
+System Call Overhead                          15000.0     712032.2    474.7
+                                                                   ========
+System Benchmarks Index Score                                         639.3
+
+=== X100 8C (taskset -c 0-7, 8 cores) ===
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0  147330049.9  12624.7
+Double-Precision Whetstone                       55.0      29397.6   5345.0
+Execl Throughput                                 43.0       7890.1   1834.9
+File Copy 1024 bufsize 2000 maxblocks          3960.0    2951859.0   7454.2
+File Copy 256 bufsize 500 maxblocks            1655.0    1078306.0   6515.4
+File Copy 4096 bufsize 8000 maxblocks          5800.0    7265049.0  12525.9
+Pipe Throughput                               12440.0    6092801.5   4897.8
+Pipe-based Context Switching                   4000.0    1048447.4   2621.1
+Process Creation                                126.0      19284.0   1530.5
+Shell Scripts (1 concurrent)                     42.4       9999.4   2358.3
+Shell Scripts (8 concurrent)                      6.0       1266.9   2111.5
+System Call Overhead                          15000.0    5572719.4   3715.1
+                                                                   ========
+System Benchmarks Index Score                                        4166.6
+
+=== A100 8C (systemd-run AllowedCPUs=8-15, 8 cores) ===
+
+System Benchmarks Index Values               BASELINE       RESULT    INDEX
+Dhrystone 2 using register variables         116700.0   36641975.9   3139.8
+Double-Precision Whetstone                       55.0      19167.3   3485.0
+Execl Throughput                                 43.0       4164.9    968.6
+File Copy 1024 bufsize 2000 maxblocks          3960.0    2136114.0   5394.2
+File Copy 256 bufsize 500 maxblocks            1655.0     792286.0   4787.2
+File Copy 4096 bufsize 8000 maxblocks          5800.0    5903730.0  10178.8
+Pipe Throughput                               12440.0    4306431.0   3461.8
+Pipe-based Context Switching                   4000.0     629676.7   1574.2
+Process Creation                                126.0      12046.4    956.1
+Shell Scripts (1 concurrent)                     42.4       5661.6   1335.3
+Shell Scripts (8 concurrent)                      6.0        729.4   1215.6
+System Call Overhead                          15000.0    4769960.5   3180.0
+                                                                   ========
+System Benchmarks Index Score                                        2548.1

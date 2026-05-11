@@ -1,0 +1,56 @@
+[09:16:32] === Mixed Heterogeneous Load Test ===
+[09:16:32] Date: CST 2026年03月18日 星期三 09时16分32秒
+[09:16:32] Testing X100 (cores 0-7) + A100 (cores 8-15) simultaneous workloads
+[09:16:32] 
+[09:16:32] === Test 1: Parallel CPU-bound (X100 compute + A100 compute) ===
+[09:16:32] X100: sysbench CPU (4 threads)
+[09:16:32] A100: sysbench CPU (4 threads)
+[09:16:32] Waiting for both workloads to complete...
+[09:17:02] X100 result:
+
+Threads fairness:
+    events (avg/stddev):           3378.0000/0.00
+    execution time (avg/stddev):   30.0042/0.00
+
+[09:17:02] 
+[09:17:02] A100 result:
+
+Threads fairness:
+    events (avg/stddev):           1675.0000/0.00
+    execution time (avg/stddev):   30.0145/0.00
+
+[09:17:02] 
+[09:17:02] === Test 2: Compute + Memory Mix ===
+[09:17:02] X100: STREAM-like memory bandwidth test
+[09:17:02] A100: sysbench CPU
+[09:17:32] X100 memory bandwidth (with A100 CPU load):
+Time: 0.190 s
+Bandwidth: 84.98 GB/s
+[09:17:32] 
+[09:17:32] === Test 3: Encryption (X100) + General Compute (A100) ===
+[09:17:32] X100: OpenSSL AES-256-GCM speed test
+[09:17:32] A100: sysbench CPU
+[09:18:02] X100 crypto performance (with A100 load):
+Doing AES-256-GCM ops for 25s on 8192 size blocks: 5828970 AES-256-GCM ops in 24.99s
+AES-256-GCM    1910801.21k
+[09:18:02] 
+[09:18:02] === Test 4: Cross-Cluster Memory Access ===
+[09:18:02] Testing memory allocation on X100, access from A100...
+[09:18:03] X100 local access:
+Accesses: 1000000
+Time: 0.002 s
+Latency: 1.70 ns per access
+Final idx: 1000000 (prevent optimization)
+[09:18:03] 
+[09:18:03] Cross-cluster access (memory on X100, CPU on A100):
+[09:18:03] 
+[09:18:03] === Test 5: Scheduler Behavior ===
+[09:18:03] Running mixed workload and observing process migration...
+[09:18:33] 
+[09:18:33] === Mixed Load Test Complete ===
+[09:18:33] Results: scripts/../results/phase_mixed_load/mixed_load_20260318_091632.log
+[09:18:33] 
+[09:18:33] Key observations:
+[09:18:33] 1. Compare X100 vs A100 performance when running simultaneously
+[09:18:33] 2. Check if memory bandwidth is shared or independent
+[09:18:33] 3. Observe any performance degradation due to cross-cluster contention

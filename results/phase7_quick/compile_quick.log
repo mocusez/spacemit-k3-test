@@ -1,0 +1,7 @@
+=== Quick Compile Test ===
+CST 2026年03月18日 星期三 20时40分30秒
+gcc -O0: real	0m0.190s
+gcc -O1: real	0m0.159s
+gcc -O2: real	0m0.151s
+gcc -O3: real	0m0.162s
+Compile done

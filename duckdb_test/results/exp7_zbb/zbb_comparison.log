@@ -1,0 +1,10 @@
+=== Experiment 7: Zbb Bitmanip Impact Summary ===
+Date: CST 2026年03月04日 星期三 09时42分48秒
+Baseline march: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Zbb march:      rv64gcv_zba_zbb_zbs_zicsr_zifencei_zihintpause_zvl256b
+
+SF     Baseline_total(s)  Zbb_total(s)       Speedup   
+---    -----------------  ------------       -------   
+SF1    31.483132          31.448939          1.0010x   
+SF3    68.831639          68.756427          1.0010x   
+SF10   180.711474         182.098264         .9923x    

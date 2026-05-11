@@ -1,0 +1,11 @@
+=== DuckDB Compilation Time ===
+Date start:      2026-03-17 17:25:11
+Date end:        2026-03-17 17:50:05
+Compiler:        GCC gcc (Bianbu 15.2.0-11ubuntu1bb3) 15.2.0
+March:           rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Extensions:      tpch
+Build system:    ninja
+Elapsed (s):     1494.719
+Elapsed (min):   24.91
+Binary size:     40M
+Binary path:     /root/duckdb_test/results/exp0_setup/duckdb_baseline

@@ -1,0 +1,495 @@
+[09:01:45] === Real-time Performance Analysis ===
+[09:01:45] Date: CST 2026年03月18日 星期三 09时01分45秒
+[09:01:45] Host: k3
+[09:01:45] Kernel: 6.18.3-generic
+[09:01:45] 
+[09:01:45] --- Kernel Configuration ---
+[09:01:45] Kernel version: 6.18.3-generic
+[09:01:45] PREEMPT status: CONFIG_PREEMPT_BUILD=y
+CONFIG_ARCH_HAS_PREEMPT_LAZY=y
+# CONFIG_PREEMPT_NONE is not set
+[09:01:45] 
+[09:01:45] cyclictest not found. Installing rt-tests...
+正在读取软件包列表...
+正在分析软件包的依赖关系树...
+正在读取状态信息...
+正在解析依赖...
+下列软件包是自动安装的并且现在不需要了：
+  calamares-data grub-common grub2-common libappstreamqt3
+  libboost-python1.90.0 libcalamares3.3 libcalamaresui3.3 libefiboot1t64
+  libkpmcore13 libpoppler-cpp2 libyaml-cpp0.8 os-prober squashfs-tools
+使用'apt autoremove'来卸载它(它们)。
+下列【新】软件包将被安装：
+  rt-tests
+升级了 0 个软件包，新安装了 1 个软件包，要卸载 0 个软件包，有 16 个软件包未被升级。
+需要下载 150 kB 的归档。
+解压缩后会消耗 563 kB 的额外空间。
+获取:1 http://archive.bianbu.xyz/ubuntu-ports resolute/universe riscv64 rt-tests riscv64 2.9-1ubuntu1 [150 kB]
+debconf: 无法初始化前端界面：Dialog
+debconf: (系统未设定 TERM 环境变量, 所以对话框界面将不可使用.)
+debconf: 返回前端界面：Readline
+debconf: 无法初始化前端界面：Readline
+debconf: (这个界面要求可控制的 tty。)
+debconf: 返回前端界面：Teletype
+debconf: 无法初始化前端界面：Teletype
+debconf: (这个界面要求可控制的 tty。)
+debconf: 返回前端界面：Noninteractive
+已下载 150 kB，耗时 0秒 (2,918 kB/s)
+正在选中未选择的软件包 rt-tests。
+(正在读取数据库 ... (正在读取数据库 ... 5%(正在读取数据库 ... 10%(正在读取数据库 ... 15%(正在读取数据库 ... 20%(正在读取数据库 ... 25%(正在读取数据库 ... 30%(正在读取数据库 ... 35%(正在读取数据库 ... 40%(正在读取数据库 ... 45%(正在读取数据库 ... 50%(正在读取数据库 ... 55%(正在读取数据库 ... 60%(正在读取数据库 ... 65%(正在读取数据库 ... 70%(正在读取数据库 ... 75%(正在读取数据库 ... 80%(正在读取数据库 ... 85%(正在读取数据库 ... 90%(正在读取数据库 ... 95%(正在读取数据库 ... 100%(正在读取数据库 ... 系统当前共安装有 304421 个文件和目录。)
+准备解压 .../rt-tests_2.9-1ubuntu1_riscv64.deb  ...
+正在解压 rt-tests (2.9-1ubuntu1) ...
+正在设置 rt-tests (2.9-1ubuntu1) ...
+[09:01:54] cyclictest version: cyclictest: unrecognized option '--version'
+[09:01:54] 
+[09:01:54] === Test 1: Idle System Latency ===
+[09:01:54] Running 60s test with 1 thread on X100 core 0...
+cyclictest: invalid option -- 'n'
+cyclictest V 2.80
+Usage:
+cyclictest <options>
+
+-a [CPUSET] --affinity     Run thread #N on processor #N, if possible,
+                           or if CPUSET given, pin threads to that set of
+                           processors in round-robin order.
+                           E.g. -a 2 pins all threads to CPU 2, but
+                           -a 3-5,0 -t 5 will run the first and fifth threads
+                           on CPU 0, the second thread on CPU 3,
+                           the third thread on CPU 4,
+                           and the fourth thread on CPU 5.
+-A USEC  --aligned=USEC    align thread wakeups to a specific offset
+-b USEC  --breaktrace=USEC send break trace command when latency > USEC
+-c CLOCK --clock=CLOCK     select clock
+                           0 = CLOCK_MONOTONIC (default)
+                           1 = CLOCK_REALTIME
+         --deepest-idle-state=n
+                           Reduce exit from idle latency by limiting idle state
+                           up to n on used cpus (-1 disables all idle states).
+                           Power management is not suppresed on other cpus.
+         --default-system  Don't attempt to tune the system from cyclictest.
+                           Power management is not suppressed.
+                           This might give poorer results, but will allow you
+                           to discover if you need to tune the system
+-d DIST  --distance=DIST   distance of thread intervals in us, default=500
+-D       --duration=TIME   specify a length for the test run.
+                           Append 'm', 'h', or 'd' to specify minutes, hours or days.
+-F       --fifo=<path>     create a named pipe at path and write stats to it
+-h       --histogram=US    dump a latency histogram to stdout after the run
+                           US is the max latency time to be tracked in microseconds
+			   This option runs all threads at the same priority.
+-H       --histofall=US    same as -h except with an additional summary column
+	 --histfile=<path> dump the latency histogram to <path> instead of stdout
+-i INTV  --interval=INTV   base interval of thread in us default=1000
+         --json=FILENAME   write final results into FILENAME, JSON formatted
+	 --laptop	   Save battery when running cyclictest
+			   This will give you poorer realtime results
+			   but will not drain your battery so quickly
+         --latency=PM_QOS  power management latency target value
+                           This value is written to /dev/cpu_dma_latency
+                           and affects c-states. The default is 0
+-l LOOPS --loops=LOOPS     number of loops: default=0(endless)
+         --mainaffinity=CPUSET
+			   Run the main thread on CPU #N. This only affects
+                           the main thread and not the measurement threads
+-m       --mlockall        lock current and future memory allocations
+-M       --refresh_on_max  delay updating the screen until a new max
+			   latency is hit. Useful for low bandwidth.
+-N       --nsecs           print results in ns instead of us (default us)
+-o RED   --oscope=RED      oscilloscope mode, reduce verbose output by RED
+-p PRIO  --priority=PRIO   priority of highest prio thread
+	 --policy=NAME     policy of measurement thread, where NAME may be one
+                           of: other, normal, batch, idle, fifo or rr.
+	 --priospread      spread priority levels starting at specified value
+-q       --quiet           print a summary only on exit
+-r       --relative        use relative timer instead of absolute
+-R       --resolution      check clock resolution, calling clock_gettime() many
+                           times.  List of clock_gettime() values will be
+                           reported with -X
+         --secaligned [USEC] align thread wakeups to the next full second
+                           and apply the optional offset
+-s       --system          use sys_nanosleep and sys_setitimer
+-S       --smp             Standard SMP testing: options -a -t and same priority
+                           of all threads
+	--spike=<trigger>  record all spikes > trigger
+	--spike-nodes=[num of nodes]
+			   These are the maximum number of spikes we can record.
+			   The default is 1024 if not specified
+-t       --threads         one thread per available processor
+-t [NUM] --threads=NUM     number of threads:
+                           without NUM, threads = max_cpus
+                           without -t default = 1
+         --tracemark       write a trace mark when -b latency is exceeded
+-u       --unbuffered      force unbuffered output for live processing
+-v       --verbose         output values on stdout for statistics
+                           format: n:c:v n=tasknum c=count v=value in us
+	 --dbg_cyclictest  print info useful for debugging cyclictest
+-x	 --posix_timers    use POSIX timers instead of clock_nanosleep.
+[09:01:54] 
+[09:01:54] === Test 2: Latency Under CPU Load ===
+[09:01:54] Starting background CPU load on cores 1-7...
+[09:01:54] Running 60s latency test on core 0 (with load on other cores)...
+cyclictest: invalid option -- 'n'
+cyclictest V 2.80
+Usage:
+cyclictest <options>
+
+-a [CPUSET] --affinity     Run thread #N on processor #N, if possible,
+                           or if CPUSET given, pin threads to that set of
+                           processors in round-robin order.
+                           E.g. -a 2 pins all threads to CPU 2, but
+                           -a 3-5,0 -t 5 will run the first and fifth threads
+                           on CPU 0, the second thread on CPU 3,
+                           the third thread on CPU 4,
+                           and the fourth thread on CPU 5.
+-A USEC  --aligned=USEC    align thread wakeups to a specific offset
+-b USEC  --breaktrace=USEC send break trace command when latency > USEC
+-c CLOCK --clock=CLOCK     select clock
+                           0 = CLOCK_MONOTONIC (default)
+                           1 = CLOCK_REALTIME
+         --deepest-idle-state=n
+                           Reduce exit from idle latency by limiting idle state
+                           up to n on used cpus (-1 disables all idle states).
+                           Power management is not suppresed on other cpus.
+         --default-system  Don't attempt to tune the system from cyclictest.
+                           Power management is not suppressed.
+                           This might give poorer results, but will allow you
+                           to discover if you need to tune the system
+-d DIST  --distance=DIST   distance of thread intervals in us, default=500
+-D       --duration=TIME   specify a length for the test run.
+                           Append 'm', 'h', or 'd' to specify minutes, hours or days.
+-F       --fifo=<path>     create a named pipe at path and write stats to it
+-h       --histogram=US    dump a latency histogram to stdout after the run
+                           US is the max latency time to be tracked in microseconds
+			   This option runs all threads at the same priority.
+-H       --histofall=US    same as -h except with an additional summary column
+	 --histfile=<path> dump the latency histogram to <path> instead of stdout
+-i INTV  --interval=INTV   base interval of thread in us default=1000
+         --json=FILENAME   write final results into FILENAME, JSON formatted
+	 --laptop	   Save battery when running cyclictest
+			   This will give you poorer realtime results
+			   but will not drain your battery so quickly
+         --latency=PM_QOS  power management latency target value
+                           This value is written to /dev/cpu_dma_latency
+                           and affects c-states. The default is 0
+-l LOOPS --loops=LOOPS     number of loops: default=0(endless)
+         --mainaffinity=CPUSET
+			   Run the main thread on CPU #N. This only affects
+                           the main thread and not the measurement threads
+-m       --mlockall        lock current and future memory allocations
+-M       --refresh_on_max  delay updating the screen until a new max
+			   latency is hit. Useful for low bandwidth.
+-N       --nsecs           print results in ns instead of us (default us)
+-o RED   --oscope=RED      oscilloscope mode, reduce verbose output by RED
+-p PRIO  --priority=PRIO   priority of highest prio thread
+	 --policy=NAME     policy of measurement thread, where NAME may be one
+                           of: other, normal, batch, idle, fifo or rr.
+	 --priospread      spread priority levels starting at specified value
+-q       --quiet           print a summary only on exit
+-r       --relative        use relative timer instead of absolute
+-R       --resolution      check clock resolution, calling clock_gettime() many
+                           times.  List of clock_gettime() values will be
+                           reported with -X
+         --secaligned [USEC] align thread wakeups to the next full second
+                           and apply the optional offset
+-s       --system          use sys_nanosleep and sys_setitimer
+-S       --smp             Standard SMP testing: options -a -t and same priority
+                           of all threads
+	--spike=<trigger>  record all spikes > trigger
+	--spike-nodes=[num of nodes]
+			   These are the maximum number of spikes we can record.
+			   The default is 1024 if not specified
+-t       --threads         one thread per available processor
+-t [NUM] --threads=NUM     number of threads:
+                           without NUM, threads = max_cpus
+                           without -t default = 1
+         --tracemark       write a trace mark when -b latency is exceeded
+-u       --unbuffered      force unbuffered output for live processing
+-v       --verbose         output values on stdout for statistics
+                           format: n:c:v n=tasknum c=count v=value in us
+	 --dbg_cyclictest  print info useful for debugging cyclictest
+-x	 --posix_timers    use POSIX timers instead of clock_nanosleep.
+[09:01:54] 
+[09:01:54] === Test 3: Latency Under Memory Load ===
+[09:01:54] Starting memory bandwidth load...
+[09:01:54] Running 60s latency test on core 0 (with memory load)...
+cyclictest: invalid option -- 'n'
+cyclictest V 2.80
+Usage:
+cyclictest <options>
+
+-a [CPUSET] --affinity     Run thread #N on processor #N, if possible,
+                           or if CPUSET given, pin threads to that set of
+                           processors in round-robin order.
+                           E.g. -a 2 pins all threads to CPU 2, but
+                           -a 3-5,0 -t 5 will run the first and fifth threads
+                           on CPU 0, the second thread on CPU 3,
+                           the third thread on CPU 4,
+                           and the fourth thread on CPU 5.
+-A USEC  --aligned=USEC    align thread wakeups to a specific offset
+-b USEC  --breaktrace=USEC send break trace command when latency > USEC
+-c CLOCK --clock=CLOCK     select clock
+                           0 = CLOCK_MONOTONIC (default)
+                           1 = CLOCK_REALTIME
+         --deepest-idle-state=n
+                           Reduce exit from idle latency by limiting idle state
+                           up to n on used cpus (-1 disables all idle states).
+                           Power management is not suppresed on other cpus.
+         --default-system  Don't attempt to tune the system from cyclictest.
+                           Power management is not suppressed.
+                           This might give poorer results, but will allow you
+                           to discover if you need to tune the system
+-d DIST  --distance=DIST   distance of thread intervals in us, default=500
+-D       --duration=TIME   specify a length for the test run.
+                           Append 'm', 'h', or 'd' to specify minutes, hours or days.
+-F       --fifo=<path>     create a named pipe at path and write stats to it
+-h       --histogram=US    dump a latency histogram to stdout after the run
+                           US is the max latency time to be tracked in microseconds
+			   This option runs all threads at the same priority.
+-H       --histofall=US    same as -h except with an additional summary column
+	 --histfile=<path> dump the latency histogram to <path> instead of stdout
+-i INTV  --interval=INTV   base interval of thread in us default=1000
+         --json=FILENAME   write final results into FILENAME, JSON formatted
+	 --laptop	   Save battery when running cyclictest
+			   This will give you poorer realtime results
+			   but will not drain your battery so quickly
+         --latency=PM_QOS  power management latency target value
+                           This value is written to /dev/cpu_dma_latency
+                           and affects c-states. The default is 0
+-l LOOPS --loops=LOOPS     number of loops: default=0(endless)
+         --mainaffinity=CPUSET
+			   Run the main thread on CPU #N. This only affects
+                           the main thread and not the measurement threads
+-m       --mlockall        lock current and future memory allocations
+-M       --refresh_on_max  delay updating the screen until a new max
+			   latency is hit. Useful for low bandwidth.
+-N       --nsecs           print results in ns instead of us (default us)
+-o RED   --oscope=RED      oscilloscope mode, reduce verbose output by RED
+-p PRIO  --priority=PRIO   priority of highest prio thread
+	 --policy=NAME     policy of measurement thread, where NAME may be one
+                           of: other, normal, batch, idle, fifo or rr.
+	 --priospread      spread priority levels starting at specified value
+-q       --quiet           print a summary only on exit
+-r       --relative        use relative timer instead of absolute
+-R       --resolution      check clock resolution, calling clock_gettime() many
+                           times.  List of clock_gettime() values will be
+                           reported with -X
+         --secaligned [USEC] align thread wakeups to the next full second
+                           and apply the optional offset
+-s       --system          use sys_nanosleep and sys_setitimer
+-S       --smp             Standard SMP testing: options -a -t and same priority
+                           of all threads
+	--spike=<trigger>  record all spikes > trigger
+	--spike-nodes=[num of nodes]
+			   These are the maximum number of spikes we can record.
+			   The default is 1024 if not specified
+-t       --threads         one thread per available processor
+-t [NUM] --threads=NUM     number of threads:
+                           without NUM, threads = max_cpus
+                           without -t default = 1
+         --tracemark       write a trace mark when -b latency is exceeded
+-u       --unbuffered      force unbuffered output for live processing
+-v       --verbose         output values on stdout for statistics
+                           format: n:c:v n=tasknum c=count v=value in us
+	 --dbg_cyclictest  print info useful for debugging cyclictest
+-x	 --posix_timers    use POSIX timers instead of clock_nanosleep.
+[09:01:55] 
+[09:01:55] === Test 4: Multi-thread Latency (X100 cores 0-7) ===
+[09:01:55] Running 60s test on all 8 X100 cores simultaneously...
+cyclictest: invalid option -- 'n'
+cyclictest V 2.80
+Usage:
+cyclictest <options>
+
+-a [CPUSET] --affinity     Run thread #N on processor #N, if possible,
+                           or if CPUSET given, pin threads to that set of
+                           processors in round-robin order.
+                           E.g. -a 2 pins all threads to CPU 2, but
+                           -a 3-5,0 -t 5 will run the first and fifth threads
+                           on CPU 0, the second thread on CPU 3,
+                           the third thread on CPU 4,
+                           and the fourth thread on CPU 5.
+-A USEC  --aligned=USEC    align thread wakeups to a specific offset
+-b USEC  --breaktrace=USEC send break trace command when latency > USEC
+-c CLOCK --clock=CLOCK     select clock
+                           0 = CLOCK_MONOTONIC (default)
+                           1 = CLOCK_REALTIME
+         --deepest-idle-state=n
+                           Reduce exit from idle latency by limiting idle state
+                           up to n on used cpus (-1 disables all idle states).
+                           Power management is not suppresed on other cpus.
+         --default-system  Don't attempt to tune the system from cyclictest.
+                           Power management is not suppressed.
+                           This might give poorer results, but will allow you
+                           to discover if you need to tune the system
+-d DIST  --distance=DIST   distance of thread intervals in us, default=500
+-D       --duration=TIME   specify a length for the test run.
+                           Append 'm', 'h', or 'd' to specify minutes, hours or days.
+-F       --fifo=<path>     create a named pipe at path and write stats to it
+-h       --histogram=US    dump a latency histogram to stdout after the run
+                           US is the max latency time to be tracked in microseconds
+			   This option runs all threads at the same priority.
+-H       --histofall=US    same as -h except with an additional summary column
+	 --histfile=<path> dump the latency histogram to <path> instead of stdout
+-i INTV  --interval=INTV   base interval of thread in us default=1000
+         --json=FILENAME   write final results into FILENAME, JSON formatted
+	 --laptop	   Save battery when running cyclictest
+			   This will give you poorer realtime results
+			   but will not drain your battery so quickly
+         --latency=PM_QOS  power management latency target value
+                           This value is written to /dev/cpu_dma_latency
+                           and affects c-states. The default is 0
+-l LOOPS --loops=LOOPS     number of loops: default=0(endless)
+         --mainaffinity=CPUSET
+			   Run the main thread on CPU #N. This only affects
+                           the main thread and not the measurement threads
+-m       --mlockall        lock current and future memory allocations
+-M       --refresh_on_max  delay updating the screen until a new max
+			   latency is hit. Useful for low bandwidth.
+-N       --nsecs           print results in ns instead of us (default us)
+-o RED   --oscope=RED      oscilloscope mode, reduce verbose output by RED
+-p PRIO  --priority=PRIO   priority of highest prio thread
+	 --policy=NAME     policy of measurement thread, where NAME may be one
+                           of: other, normal, batch, idle, fifo or rr.
+	 --priospread      spread priority levels starting at specified value
+-q       --quiet           print a summary only on exit
+-r       --relative        use relative timer instead of absolute
+-R       --resolution      check clock resolution, calling clock_gettime() many
+                           times.  List of clock_gettime() values will be
+                           reported with -X
+         --secaligned [USEC] align thread wakeups to the next full second
+                           and apply the optional offset
+-s       --system          use sys_nanosleep and sys_setitimer
+-S       --smp             Standard SMP testing: options -a -t and same priority
+                           of all threads
+	--spike=<trigger>  record all spikes > trigger
+	--spike-nodes=[num of nodes]
+			   These are the maximum number of spikes we can record.
+			   The default is 1024 if not specified
+-t       --threads         one thread per available processor
+-t [NUM] --threads=NUM     number of threads:
+                           without NUM, threads = max_cpus
+                           without -t default = 1
+         --tracemark       write a trace mark when -b latency is exceeded
+-u       --unbuffered      force unbuffered output for live processing
+-v       --verbose         output values on stdout for statistics
+                           format: n:c:v n=tasknum c=count v=value in us
+	 --dbg_cyclictest  print info useful for debugging cyclictest
+-x	 --posix_timers    use POSIX timers instead of clock_nanosleep.
+[09:01:55] 
+[09:01:55] === Test 5: A100 Latency Test ===
+[09:01:55] Running 60s test on A100 cores (8-15)...
+Running as unit: run-p942515-i942516.scope; invocation ID: 80c41a5fc0ae4d5fa3b485e3664e38e3
+/usr/bin/cyclictest: invalid option -- 'n'
+cyclictest V 2.80
+Usage:
+cyclictest <options>
+
+-a [CPUSET] --affinity     Run thread #N on processor #N, if possible,
+                           or if CPUSET given, pin threads to that set of
+                           processors in round-robin order.
+                           E.g. -a 2 pins all threads to CPU 2, but
+                           -a 3-5,0 -t 5 will run the first and fifth threads
+                           on CPU 0, the second thread on CPU 3,
+                           the third thread on CPU 4,
+                           and the fourth thread on CPU 5.
+-A USEC  --aligned=USEC    align thread wakeups to a specific offset
+-b USEC  --breaktrace=USEC send break trace command when latency > USEC
+-c CLOCK --clock=CLOCK     select clock
+                           0 = CLOCK_MONOTONIC (default)
+                           1 = CLOCK_REALTIME
+         --deepest-idle-state=n
+                           Reduce exit from idle latency by limiting idle state
+                           up to n on used cpus (-1 disables all idle states).
+                           Power management is not suppresed on other cpus.
+         --default-system  Don't attempt to tune the system from cyclictest.
+                           Power management is not suppressed.
+                           This might give poorer results, but will allow you
+                           to discover if you need to tune the system
+-d DIST  --distance=DIST   distance of thread intervals in us, default=500
+-D       --duration=TIME   specify a length for the test run.
+                           Append 'm', 'h', or 'd' to specify minutes, hours or days.
+-F       --fifo=<path>     create a named pipe at path and write stats to it
+-h       --histogram=US    dump a latency histogram to stdout after the run
+                           US is the max latency time to be tracked in microseconds
+			   This option runs all threads at the same priority.
+-H       --histofall=US    same as -h except with an additional summary column
+	 --histfile=<path> dump the latency histogram to <path> instead of stdout
+-i INTV  --interval=INTV   base interval of thread in us default=1000
+         --json=FILENAME   write final results into FILENAME, JSON formatted
+	 --laptop	   Save battery when running cyclictest
+			   This will give you poorer realtime results
+			   but will not drain your battery so quickly
+         --latency=PM_QOS  power management latency target value
+                           This value is written to /dev/cpu_dma_latency
+                           and affects c-states. The default is 0
+-l LOOPS --loops=LOOPS     number of loops: default=0(endless)
+         --mainaffinity=CPUSET
+			   Run the main thread on CPU #N. This only affects
+                           the main thread and not the measurement threads
+-m       --mlockall        lock current and future memory allocations
+-M       --refresh_on_max  delay updating the screen until a new max
+			   latency is hit. Useful for low bandwidth.
+-N       --nsecs           print results in ns instead of us (default us)
+-o RED   --oscope=RED      oscilloscope mode, reduce verbose output by RED
+-p PRIO  --priority=PRIO   priority of highest prio thread
+	 --policy=NAME     policy of measurement thread, where NAME may be one
+                           of: other, normal, batch, idle, fifo or rr.
+	 --priospread      spread priority levels starting at specified value
+-q       --quiet           print a summary only on exit
+-r       --relative        use relative timer instead of absolute
+-R       --resolution      check clock resolution, calling clock_gettime() many
+                           times.  List of clock_gettime() values will be
+                           reported with -X
+         --secaligned [USEC] align thread wakeups to the next full second
+                           and apply the optional offset
+-s       --system          use sys_nanosleep and sys_setitimer
+-S       --smp             Standard SMP testing: options -a -t and same priority
+                           of all threads
+	--spike=<trigger>  record all spikes > trigger
+	--spike-nodes=[num of nodes]
+			   These are the maximum number of spikes we can record.
+			   The default is 1024 if not specified
+-t       --threads         one thread per available processor
+-t [NUM] --threads=NUM     number of threads:
+                           without NUM, threads = max_cpus
+                           without -t default = 1
+         --tracemark       write a trace mark when -b latency is exceeded
+-u       --unbuffered      force unbuffered output for live processing
+-v       --verbose         output values on stdout for statistics
+                           format: n:c:v n=tasknum c=count v=value in us
+	 --dbg_cyclictest  print info useful for debugging cyclictest
+-x	 --posix_timers    use POSIX timers instead of clock_nanosleep.
+[09:01:55] 
+[09:01:55] === Test 6: Interrupt Distribution ===
+[09:01:55] Checking /proc/interrupts distribution...
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       CPU8       CPU9       CPU10      CPU11      CPU12      CPU13      CPU14      CPU15      
+ 10:    7859828    7691857    7707200    7505033    7697929    7586397    7525465    8076567     756149      13876      13573      13589      28996      13545      13748      13780 RISC-V INTC   5 Edge      riscv-timer
+ 11:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller   7 Level   -fasteoi   d8804000.hdma0
+ 12:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 RISC-V INTC  12 Edge      riscv-kvm
+ 13:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller   8 Level   -fasteoi   d8805000.hdma1
+ 14:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller   9 Level   -fasteoi   d8806000.hdma2
+ 15:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  10 Level   -fasteoi   d8807000.hdma3
+ 16:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  11 Level   -fasteoi   d8808000.hdma4
+ 17:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  12 Level   -fasteoi   d8809000.hdma5
+ 18:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  13 Level   -fasteoi   d880a000.hdma6
+ 19:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  14 Level   -fasteoi   d880b000.hdma7
+ 20:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 pMSI-soc:aidma-dev@0   0 Edge      soc:aidma-dev@0
+ 21:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 105 Level   -fasteoi   xhci-hcd:usb1
+ 22:          0          0          1          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 125 Level   -fasteoi   xhci-hcd:usb2
+ 23:          0          0          0    1714172          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 135 Level   -fasteoi   ufshcd
+ 24:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller  26 Level   -fasteoi   broadcast-timer
+ 25:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 210 Level   -fasteoi   cac90000.mailbox0
+ 26:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 212 Level   -fasteoi   cac90400.mailbox1
+ 27:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 214 Level   -fasteoi   cac90800.mailbox2
+ 28:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller 216 Level   -fasteoi   cac90c00.mailbox3
+[09:01:55] 
+[09:01:55] === Summary Analysis ===
+[09:01:55] Latency test results:
+[09:01:55] 
+[09:01:55] Results saved to: scripts/../results/phase_realtime/realtime_20260318_090145.log
+[09:01:55] 
+[09:01:55] Interpretation:
+[09:01:55]   - Min latency: Best-case interrupt response
+[09:01:55]   - Avg latency: Typical interrupt response
+[09:01:55]   - Max latency: Worst-case (indicates scheduling jitter)
+[09:01:55]   - AIA effectiveness: Compare X100 vs A100 latency patterns

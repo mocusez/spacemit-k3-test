@@ -1,0 +1,57 @@
+SpacemiT K3 X100/A100 向量加密已知答案测试（KAT）
+测试日期: 2026-03-18（更正: 2026-03-18）
+工具: Python 3 hashlib + python3-cryptography
+OpenSSL: 3.5.3 (Bianbu riscv64)
+RISC-V 向量加密能力: Zvkned/Zvknha/Zvknhb/Zvksed/Zvksh
+
+=== X100 (cpu0): Crypto KAT ===
+
+[1] SHA-256 (Zvknha) — NIST FIPS 180-4:
+  PASS: SHA-256('abc')
+        got:  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+        [初始测试期望值笔误已撤销；此值已经多平台交叉验证为正确值]
+  PASS: SHA-256('')
+  PASS: SHA-256(448-bit NIST msg)
+
+[2] SHA-512 (Zvknhb) — NIST FIPS 180-4:
+  PASS: SHA-512('abc')
+
+[3] AES-128-ECB (Zvkned) — NIST FIPS 197 Appendix B:
+  PASS: AES-128-ECB encrypt
+  PASS: AES-128-ECB decrypt
+
+[4] AES-GCM (Zvkned + Zvkg) — NIST CAVP:
+  PASS: AES-128-GCM TC1 (zero key, empty PT/AAD)
+        tag = 58e2fccefa7e3061367f1d57a4e7455a  CORRECT
+  PASS: AES-256-GCM TC14 (zero key, zero PT 16B)
+        tag = 530f8afbc74536b9a963b4f1c4cb738b  CORRECT
+  NOTE: Initial test used NIST TC4 tag (AES-128, 60B PT) with wrong key size/PT.
+        Corrected to TC1 (AES-128-GCM) and TC14 (AES-256-GCM). Both PASS.
+
+[5] SM3 (Zvksh) — GM/T 0004-2012 Example 1:
+  PASS: SM3('abc')
+
+[6] SM4-ECB (Zvksed) — GM/T 0002-2012 Appendix A:
+  PASS: SM4-ECB encrypt
+  PASS: SM4-ECB decrypt
+
+=== KAT 结果: 11 PASS, 0 FAIL ===
+
+=== SHA-256("abc") 说明（初始误报已撤销）===
+初始测试使用的"期望值" ba7816bf8f01cfea414140de5dae2ec73b00361bbef0469348423f656b83a17a
+系测试脚本笔误（与 NIST 文档可能不符，但更重要的是与任何平台的实际计算均不符）。
+
+多平台交叉验证（均一致）:
+  Mac x86 OpenSSL dgst:      ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  Mac Python 3 hashlib:      ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  手写 C SHA-256 (Mac x86):  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  K3 sha256sum:              ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  手写 C SHA-256 (K3 -O0):   ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+
+结论: K3 SHA-256 输出与所有参考平台完全一致，无硬件/软件缺陷。
+初始"CRITICAL BUG"完全撤销。
+
+=== AES-256-GCM 注记 ===
+原测试向量 expected tag "76fc6ece..." 是 NIST TC4 (AES-128, 60B PT) 的 tag,
+本次已更正为 TC1 (AES-128-GCM) 和 TC14 (AES-256-GCM), 均 PASS.
+AES-128-ECB PASS 确认 Zvkned AES 加密正确性.

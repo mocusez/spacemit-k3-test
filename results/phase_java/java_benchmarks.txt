@@ -1,0 +1,50 @@
+SpacemiT K3 X100/A100 Java/JVM 性能测试
+测试日期: 2026-03-16
+JDK: OpenJDK 21.0.10+7-Ubuntu-1 (openjdk-21-jdk:riscv64)
+硬件: X100 cpu0-7 @2.4GHz, A100 cpu8-15 @2.0GHz
+
+=== 16.1 JVM 冷启动时间 ===
+
+X100 (taskset -c 0) — 5次:
+hello  real 0m0.066s
+hello  real 0m0.069s
+hello  real 0m0.069s
+hello  real 0m0.070s
+hello  real 0m0.069s
+X100 中值: 69ms
+
+A100 (systemd-run AllowedCPUs=8-8) — 3次:
+hello  real 0m0.134s
+hello  real 0m0.134s
+hello  real 0m0.133s
+A100 中值: 134ms
+
+=== 16.2 JIT 整数计算 — Fibonacci fib(42)×10 (5次JIT warmup后) ===
+
+X100 (taskset -c 0):
+fib(42)x10: 25766 ms
+
+A100 (systemd-run AllowedCPUs=8-8):
+fib(42)x10: 55133 ms
+
+A100/X100: 0.47×
+
+=== 16.3 JIT 矩阵乘法 — MatMul 512×512 ×5 ===
+
+X100 (taskset -c 0):
+MatMul 512x512 x5: 500 ms  2.683 GFLOPS
+
+A100 (systemd-run AllowedCPUs=8-8):
+MatMul 512x512 x5: 1123 ms  1.196 GFLOPS
+
+A100/X100: 0.45×
+
+=== 16.4 多线程并发 — ParallelBench 50M parallel sum ===
+
+X100 8线程 (taskset -c 0-7, ForkJoinPool.parallelism=8):
+parallel sum 50M: 38 ms (sum=1249999975000000)
+
+A100 8线程 (systemd-run AllowedCPUs=8-15, ForkJoinPool.parallelism=8):
+parallel sum 50M: 54 ms (sum=1249999975000000)
+
+A100/X100: 0.70×

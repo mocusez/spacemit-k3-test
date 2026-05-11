@@ -1,0 +1,13 @@
+=== Experiment 19: Zfa vs Baseline ===
+Date: CST 2026年03月04日 星期三 18时32分45秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Zfa:      rv64gcv_zfa_zicsr_zifencei_zihintpause_zvl256b
+Zfa instructions emitted: 2172
+
+SF     Baseline(s)        Zfa(s)             Speedup   
+---    -----------        ------             -------   
+SF1    31.483132          31.563529          .9974x    
+SF3    68.831639          68.971659          .9979x    
+SF10   180.711474         182.058719         .9925x    
+
+FP-heavy queries to watch: Q1, Q6, Q14

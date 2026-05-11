@@ -1,0 +1,33 @@
+=== K3 Python ML 工作负载测试 ===
+日期: 2026-03-16 (Round 3)
+sklearn: 1.7.2 (apt package)
+pandas: 2.3.3
+numpy: 2.3.5
+Python: 3.13.12
+PyTorch: 未安装（无 riscv64 预编译包）
+
+--- X100 单核 (cpu0, n_jobs=1) ---
+RandomForest 100T n_jobs=1: 336.97s
+KMeans 10C 3init: 7.16s (sklearn 1.7+ 已移除 n_jobs 参数)
+Pandas groupby 1M rows (100 groups): 0.039s
+Pandas sort_values 1M rows: 0.392s
+
+--- X100 多核 (cpu0-7, n_jobs=8) ---
+RandomForest 100T n_jobs=1: 327.20s  (base, same as single-core per-tree)
+RandomForest 100T n_jobs=8: 63.64s   (5.14× speedup)
+
+--- A100 单核 (cpu8, n_jobs=1) ---
+RandomForest 100T n_jobs=1: 1073.25s  (actual measured, 2026-03-16 background task)
+
+--- A100 多核 (cpu8-15, n_jobs=8) ---
+RF 10T n_jobs=8 (×10 extrapolation): 22.61s × 10 = ~226s est
+KMeans 10C 3init: 24.82s
+Pandas groupby 1M rows: 0.166s
+Pandas sort 1M rows: 1.550s
+
+--- X100 vs A100 比率 ---
+RF 100T 1J: X100=337s, A100=1073s  → A100/X100 = 3.18× 慢
+RF 100T 8J: X100=64s, A100≈226s    → A100/X100 = 3.55× 慢
+KMeans: X100=7.16s, A100=24.82s   → A100/X100 = 3.47× 慢
+Pandas groupby: X100=0.039s, A100=0.166s → A100/X100 = 4.26× 慢
+Pandas sort: X100=0.392s, A100=1.550s   → A100/X100 = 3.95× 慢

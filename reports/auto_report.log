@@ -1,0 +1,6 @@
+[12:15:01] Auto-report started. Will run for 4 hours.
+[12:15:01] Report file: /Users/mocus/Code/test-k3/scripts/../reports/auto_report_20260318_121501.md
+[12:15:01] === Iteration 1 (0 min elapsed) ===
+[12:15:13] Running tests: 1, Results: 2, Temp: 57°C
+[12:25:13] === Iteration 2 (10 min elapsed) ===
+[12:25:25] Running tests: 37, Results: 7, Temp: 82°C

@@ -1,0 +1,15 @@
+=== Experiment 16: Warm Cache vs Cold Cache ===
+Date: CST 2026年03月04日 星期三 15时45分03秒
+Methodology:
+  Cold: drop_caches before every query run (current baseline)
+  Warm: page cache primed once, then 5 runs with NO drop_caches
+  Warm median = 5-run median; Cold median = from exp2 (3-run median)
+
+SF     Cold(s/run)        Warm(s/run)        Speedup    Bottleneck% 
+---    -----------        -----------        -------    ----------- 
+SF1    10.4943            4.2075             2.4941x    50.0%       
+SF10   60.2371            26.1018            2.3077x    50.0%       
+
+Speedup = cold/warm per-run time
+Bottleneck% = fraction of cold execution time spent on DRAM access
+(warm cache ≈ LLC-only, so bottleneck% ≈ DRAM contribution)

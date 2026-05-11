@@ -1,0 +1,13 @@
+=== Experiment 29: LTO+Full ISA+THP vs Baseline vs Exp21 Best ===
+Date: CST 2026年03月18日 星期三 01时00分28秒
+March: rv64gcv_zicsr_zifencei_zihintpause_zba_zbb_zbc_zbs_zicond_zicbop_zvbb_zvbc_zvfh_zvl256b + -flto + THP=always
+Binary size:    33M
+V instructions: 288319
+
+SF     Baseline(s)    Exp21_Best(s)  LTO_Full(s)    vs_Base    vs_Exp21  
+---    -----------    -------------  -----------    -------    --------  
+SF1    31.483132      30.436321      31.883636      .9874x     .9546x    
+SF3    68.831639      67.259234      66.551414      1.0342x    1.0106x   
+SF10   180.711474     177.173243     177.301516     1.0192x    .9992x    
+
+Exp21 Best Config (for reference): SF1 +3.4%, SF3 +2.3%, SF10 +2.0%

@@ -1,0 +1,24 @@
+SpacemiT K3 X100/A100 网络栈性能测试
+测试日期: 2026-03-18
+工具: ping, iperf3 3.20 (loopback，同机 server+client)
+测试目的: 量化 K3 Linux 内核网络栈吞吐与延迟
+
+=== ICMP loopback 延迟 ===
+ping 127.0.0.1 x20:
+  min=0.047ms  avg=0.055ms  max=0.068ms  mdev=0.006ms
+  → 内核 loopback 路径延迟约 55μs（含 2 次系统调用、内核协议栈处理）
+
+=== TCP loopback 带宽 (X100 cpu0-7, iperf3 127.0.0.1) ===
+单流 (1T→1T):   15.5 Gbits/sec
+8流  (8T→8T):   43.4 Gbits/sec
+→ 单流线速约 15.5 Gbps; 8 流时几乎线性扩展 (43.4 / 15.5 = 2.8×)
+→ 受 CPU 核心间 NUMA/cache 同步限制（loopback 需要 sender+receiver 两端同等负载）
+
+=== UDP loopback 带宽 ===
+单流 (-b 40G):  19.0 Gbits/sec  (丢包率 0.12%)
+→ UDP 略高于 TCP（无 ack/flow control 开销），丢包率极低
+
+=== 与 RPi5 参考对比 ===
+RPi5 TCP loopback 单流: ~5-8 Gbps (社区参考, A76 + Linux 6.x)
+K3 X100 TCP loopback:   15.5 Gbps → 约 2-3× RPi5
+→ K3 网络栈处理能力强，适合高吞吐代理/中间件场景

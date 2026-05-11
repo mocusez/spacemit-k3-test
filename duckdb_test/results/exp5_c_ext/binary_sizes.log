@@ -1,0 +1,30 @@
+=== Experiment 5: C Extension Binary Size Comparison ===
+Date: CST 2026年03月04日 星期三 08时42分15秒
+
+--- Baseline (with C extension) ---
+March: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Binary: /root/duckdb_test/results/exp1_compile/duckdb_gcc_full
+-rwxr-xr-x 1 root root 41916704 Mar  4 05:06 /root/duckdb_test/results/exp1_compile/duckdb_gcc_full
+
+Section sizes:
+   text	   data	    bss	    dec	    hex	filename
+34427428	 486624	2174704	37088756	235edf4	/root/duckdb_test/results/exp1_compile/duckdb_gcc_full
+
+--- Without C extension ---
+March: rv64gv_zicsr_zifencei_zihintpause_zvl256b
+Binary: /root/duckdb_test/results/exp5_c_ext/duckdb_gcc_no_c
+-rwxr-xr-x 1 root root 51665168 Mar  4 08:42 /root/duckdb_test/results/exp5_c_ext/duckdb_gcc_no_c
+
+Section sizes:
+   text	   data	    bss	    dec	    hex	filename
+44173215	 486624	2174704	46834543	2caa36f	/root/duckdb_test/results/exp5_c_ext/duckdb_gcc_no_c
+
+--- Text Section (objdump) ---
+Baseline .text size: 25150746 bytes
+No-C .text size:     34844922 bytes
+Increase: 38.54%
+
+--- Overall File Size ---
+Baseline: 41916704 bytes
+No-C:     51665168 bytes
+Increase: 23.25%

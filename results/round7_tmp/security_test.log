@@ -1,0 +1,75 @@
+[09:16:09] === Security Features Testing ===
+[09:16:09] Date: CST 2026年03月18日 星期三 09时16分09秒
+[09:16:10] Host: k3
+[09:16:10] Kernel: 6.18.3-generic
+[09:16:10] 
+[09:16:10] --- ISA Security Extensions ---
+[09:16:10] ISA string: rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_sstc_svinval_svnapot_svpbmt_sdtrig
+[09:16:10]   smepmp: not detected
+[09:16:10]   sspm: not detected
+[09:16:10]   svinval: present
+[09:16:10]   svpbmt: present
+[09:16:10]   svnapot: present
+[09:16:10]   svpbmt: present
+[09:16:10]   svinval: present
+[09:16:10] 
+[09:16:10] --- PMP Configuration ---
+[09:16:10] Checking /proc/cpuinfo for PMP entries...
+[09:16:10] 
+[09:16:10] --- Userspace Security Features ---
+[09:16:10] ASLR: Full (2)
+[09:16:10] NX bit (no-execute):
+[09:16:10]   Check via kernel
+[09:16:10] Stack protection:
+[09:16:10]   Status unknown
+[09:16:10] Fortify Source: Check compiler flags in build
+[09:16:10] 
+[09:16:10] --- Kernel Security Features ---
+[09:16:10] SELinux status:
+[09:16:10]   getenforce not available
+[09:16:10] AppArmor:
+xargs: log: 没有那个文件或目录
+[09:16:10] Seccomp:
+Seccomp:	0
+Seccomp_filters:	0
+[09:16:10] 
+[09:16:10] --- Memory Protection Tests ---
+[09:16:10] Testing mprotect:
+Write: OK
+mprotect RO: OK
+Write to RO page: skipped (would crash)
+mprotect RWX: OK
+[09:16:10] 
+[09:16:10] --- W^X (Write XOR Execute) Policy ---
+[09:16:10] Checking /proc/sys/vm/...
+[09:16:10]   mmap_rnd_bits: 18
+[09:16:10]   mmap_rnd_compat_bits: 8
+[09:16:10] 
+[09:16:10] Filesystem mount options:
+/tmp rw,nosuid,nodev,size=16447436k,nr_inodes=1048576,inode64,usrquota
+[09:16:10] 
+[09:16:10] --- Container Security (if applicable) ---
+[09:16:10] Cgroups:
+0::/user.slice/user-0.slice/session-368.scope
+[09:16:10] Capabilities (if capsh available):
+Current: =ep
+Bounding set =cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_linux_immutable,cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw,cap_ipc_lock,cap_ipc_owner,cap_sys_module,cap_sys_rawio,cap_sys_chroot,cap_sys_ptrace,cap_sys_pacct,cap_sys_admin,cap_sys_boot,cap_sys_nice,cap_sys_resource,cap_sys_time,cap_sys_tty_config,cap_mknod,cap_lease,cap_audit_write,cap_audit_control,cap_setfcap,cap_mac_override,cap_mac_admin,cap_syslog,cap_wake_alarm,cap_block_suspend,cap_audit_read,cap_perfmon,cap_bpf,cap_checkpoint_restore
+Ambient set =
+Current IAB: 
+Securebits: 00/0x0/1'b0 (no-new-privs=0)
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=0(root)
+Guessed mode: HYBRID (4)
+[09:16:10] 
+[09:16:10] === Security Testing Complete ===
+[09:16:10] Results: scripts/../results/phase_security/security_20260318_091609.log
+[09:16:10] 
+[09:16:10] Notes:
+[09:16:10] - Full PMP testing requires M-mode access (firmware level)
+[09:16:10] - Some security features are kernel/configuration dependent
+[09:16:10] - For detailed PMP config, check OpenSBI/UEFI logs

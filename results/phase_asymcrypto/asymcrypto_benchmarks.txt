@@ -1,0 +1,41 @@
+SpacemiT K3 X100/A100 非对称加密性能测试
+测试日期: 2026-03-16
+工具: OpenSSL 3.5.3, -seconds 5
+硬件: X100 cpu0-7 @2.4GHz, A100 cpu8-15 @2.0GHz
+CPUINFO: OPENSSL_riscvcap=ZBA_ZBB_ZBC_ZBS_ZKT_V_ZVBB_ZVBC_ZVKB_ZVKG_ZVKNED_ZVKNHA_ZVKNHB_ZVKSED_ZVKSH
+
+=== X100 1T (taskset -c 0) ===
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.003690s 0.000095s 0.000098s 0.003706s    271.0  10506.8  10247.7    269.9
+rsa  4096 bits 0.024155s 0.000335s 0.000340s 0.024203s     41.4   2988.4   2938.0     41.3
+                              op      op/s
+ 256 bits ecdh (nistp256)   0.0003s   3098.8
+                              sign    verify    sign/s verify/s
+ 253 bits EdDSA (Ed25519)   0.0001s   0.0002s  12606.6   4857.2
+
+=== X100 8T (taskset -c 0-7, -multi 8) ===
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.000469s 0.000012s 0.000012s 0.000490s   2132.2  82658.0  80020.6   2042.2
+rsa  4096 bits 0.003192s 0.000044s 0.000045s 0.003241s    313.3  22734.6  22281.8    308.6
+                              op      op/s
+ 256 bits ecdh (nistp256)   0.0000s  22316.2
+                              sign    verify    sign/s verify/s
+ 253 bits EdDSA (Ed25519)   0.0000s   0.0000s  90592.0  35960.8
+
+=== A100 1T (systemd-run AllowedCPUs=8-8) ===
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.010309s 0.000248s 0.000259s 0.010373s     97.0   4027.0   3865.8     96.4
+rsa  4096 bits 0.063671s 0.000864s 0.000880s 0.063924s     15.7   1157.4   1136.2     15.6
+                              op      op/s
+ 256 bits ecdh (nistp256)   0.0010s    998.8
+                              sign    verify    sign/s verify/s
+ 253 bits EdDSA (Ed25519)   0.0003s   0.0008s   3482.6   1257.8
+
+=== A100 8T (systemd-run AllowedCPUs=8-15, -multi 8) ===
+                   sign    verify    encrypt   decrypt   sign/s verify/s  encr./s  decr./s
+rsa  2048 bits 0.001291s 0.000031s 0.000032s 0.001301s    774.9  32232.8  30921.4    768.6
+rsa  4096 bits 0.007975s 0.000108s 0.000110s 0.007985s    125.4   9299.2   9124.7    125.2
+                              op      op/s
+ 256 bits ecdh (nistp256)   0.0001s   8003.2
+                              sign    verify    sign/s verify/s
+ 253 bits EdDSA (Ed25519)   0.0000s   0.0001s  27608.4   9970.0

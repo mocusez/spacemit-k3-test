@@ -1,0 +1,74 @@
+SpacemiT K3 X100/A100 新扩展正确性验证
+测试日期: 2026-03-18
+工具: GCC 15.2.0 -O1, SIGILL+sigsetjmp 捕获
+ISA 字符串 (节选): zimop, zawrs, zfa, zicbom, zicbop, zicboz, zcmop, svinval, svnapot, svpbmt
+硬件: X100 cpu0-7 @2.4GHz, A100 cpu8-15 @2.0GHz
+
+=== X100 (cpu0): 新扩展验证 ===
+
+[1] zimop:
+  FAIL: MOP.R.0                          SIGILL
+  FAIL: MOP.RR.0                         SIGILL
+
+[2] zcmop:
+  FAIL: C.MOP.1 (0x6001)                 SIGILL
+  PASS: C.MOP.3 (0x6081)                 not trap
+
+[3] zicbom:
+  PASS: cbo.clean                        not trap
+  PASS: cbo.flush                        not trap
+  PASS: cbo.inval                        not trap
+
+[4] zicboz:
+  PASS: cbo.zero                         not trap
+  PASS: cbo.zero correctness             memory zeroed
+
+[5] zawrs:
+  PASS: WRS.NTO (0x00D00073)             not trap
+
+[6] svinval:
+  FAIL: SINVAL.VMA x0,x0                 SIGILL
+  FAIL: SFENCE.W.INVAL                   SIGILL
+  FAIL: SFENCE.INVAL.IR                  SIGILL
+
+[7] svnapot (hugepages):
+  hugepages-64kB: EXISTS (NAPOT 64KB hugepage 已支持)
+  hugepages-2048kB: EXISTS (标准 2MB hugepage)
+  hugepages-1048576kB: EXISTS (1GB hugepage)
+  HugePages_Total: 0 (未分配)
+  FileHugePages: 90112 kB (文件 mmap 使用 THPs)
+
+=== A100 (cpu8): 结果与 X100 完全相同 ===
+
+=== 总结: 7/13 PASS, 6 FAIL ===
+
+=== FAIL 原因分析 ===
+
+[zimop - 2 FAIL]
+ISA 字符串包含 zimop，但 MOP.R.0 (.insn r 0x33,4,0x40,rd,x0,x0) 给出 SIGILL。
+编码验证: objdump 确认 .insn r 0x33,4,0x40,a0,x0,x0 生成 0x80004533 (funct7=0x40)，
+  符合 zimop 规范编码。排除"编码有误"假设。
+结论: K3 硬件/内核确认不支持 zimop U-mode 执行，ISA 字符串声明与实际可用性不符。
+  可能原因: 内核未开启 zimop U-mode 访问路径，或固件版本不支持。
+
+[zcmop - 1 FAIL, 1 PASS(可疑)]
+C.MOP.1 (0x6001) SIGILL: 该编码在 C1 象限 (bits[1:0]=01) funct3=011, rd=x0
+  → 与 C.ADDIW rd=x0 的保留编码空间重合 → SIGILL 合理
+C.MOP.3 (0x6081) PASS: bits[1:0]=01, funct3=011, rd=x1
+  → 可能被解码为 C.ADDIW x1, 0 (有效 C 扩展指令) → 非真正 zcmop 测试
+
+[svinval - 3 FAIL (预期)]
+SINVAL.VMA / SFENCE.W.INVAL / SFENCE.INVAL.IR 为 S-mode 指令。
+U-mode 执行 → SIGILL 是正确行为 (非缺陷)。
+内核在 KVM/hypervisor 场景中使用这些指令。
+
+[svnapot - PASS]
+/sys/kernel/mm/hugepages/hugepages-64kB 目录存在 → NAPOT 64KB 页已支持。
+FileHugePages: 90112 kB 表明内核已在使用透明大页。
+
+=== 实际通过的扩展 ===
+- zicbom (cbo.clean/flush/inval): 3/3 PASS
+- zicboz (cbo.zero + correctness): 2/2 PASS
+- zawrs (WRS.NTO): 1/1 PASS
+- svnapot: hugepages-64kB 存在 (OS 级验证)
+- (zimop/zcmop/svinval: 需要特权级或内核级别测试)

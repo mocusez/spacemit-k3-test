@@ -1,0 +1,18 @@
+=== Experiment 23: Zicboz vs Baseline ===
+Date: CST 2026年03月17日 星期二 18时48分12秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Zicboz:   rv64gcv_zicsr_zifencei_zihintpause_zicbom_zicboz_zvl256b
+cbo.zero instructions emitted: 0
+0
+Total cbo.* instructions: 0
+0
+
+SF     Baseline(s)        Zicboz(s)          Speedup   
+---    -----------        ---------          -------   
+SF1    31.483132          32.989102          .9543x    
+SF3    68.831639          68.881002          .9992x    
+SF10   180.711474         185.119216         .9761x    
+
+Per-query DRAM% from Exp16 (most DRAM-bound = most likely to benefit):
+  Q6=78.1%, Q15=75.3%, Q14=74.2%, Q20=70.2%, Q19=69.3%
+Queries that benefit most = Zicboz helped reduce LLC pollution

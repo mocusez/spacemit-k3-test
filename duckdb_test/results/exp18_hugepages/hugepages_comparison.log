@@ -1,0 +1,13 @@
+=== Experiment 18: Transparent Hugepages (THP) Impact ===
+Date: CST 2026年03月04日 星期三 17时52分10秒
+Hypothesis: 2MB pages reduce TLB miss overhead for large scans
+
+SF     THP=never(s)       THP=always(s)      Speedup   
+---    ------------       -------------      -------   
+SF1    31.756961          31.261636          1.0158x   
+SF3    69.148204          68.415352          1.0107x   
+SF10   182.534329         179.027661         1.0195x   
+
+Note: THP=never forces 4KB pages (maximum TLB pressure)
+      THP=always uses 2MB pages where possible (minimum TLB pressure)
+      Speedup > 1.0 means TLB pressure was contributing to slowdown

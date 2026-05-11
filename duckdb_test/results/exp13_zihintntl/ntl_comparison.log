@@ -1,0 +1,10 @@
+=== Experiment 13: Zihintntl vs Baseline ===
+Date: CST 2026年03月04日 星期三 13时30分34秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+NTL:      rv64gcv_zicsr_zifencei_zihintpause_zihintntl_zvl256b
+
+SF     Baseline(s)        NTL(s)             Speedup   
+---    -----------        ------             -------   
+SF1    31.483132          31.640821          .9950x    
+SF3    68.831639          69.028098          .9971x    
+SF10   180.711474         180.962133         .9986x    

@@ -1,0 +1,22 @@
+=== Experiment 14: Thread Scaling Results ===
+Date: CST 2026年03月04日 星期三 14时47分57秒
+Binary: GCC baseline (rv64gcv_zicsr_zifencei_zihintpause_zvl256b)
+
+--- SF1 (Sequential TPC-H, 22 queries) ---
+Threads    Total(s)           Speedup      Efficiency  
+-------    --------           -------      ----------  
+1T         58.759166          1.000x       100.000%    
+2T         42.975002          1.367x       68.300%     
+4T         33.864371          1.735x       43.300%     
+8T         31.769239          1.849x       23.100%     
+
+--- SF10 (Sequential TPC-H, 22 queries) ---
+Threads    Total(s)           Speedup      Efficiency  
+-------    --------           -------      ----------  
+1T         529.340932         1.000x       100.000%    
+2T         334.708236         1.581x       79.000%     
+4T         211.298593         2.505x       62.600%     
+8T         181.731307         2.912x       36.400%     
+
+Note: Linear scaling = compute-bound; sub-linear = memory-bound
+Efficiency = speedup / threads * 100% (100% = perfect linear scaling)

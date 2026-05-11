@@ -1,0 +1,252 @@
+=== K3 A100 微架构分析 ===
+日期: CST 2026年03月03日 星期二 21时44分28秒
+
+--- perf 可用事件检查 ---
+  branch-instructions OR branches                    [Hardware event]
+  branch-misses                                      [Hardware event]
+  cpu-cycles OR cycles                               [Hardware event]
+  instructions                                       [Hardware event]
+  stalled-cycles-backend OR idle-cycles-backend      [Hardware event]
+  stalled-cycles-frontend OR idle-cycles-frontend    [Hardware event]
+
+=== X100 SGEMM 扩展性分析 ===
+
+--- X100 1T (cpu0-0) ---
+SGEMM 1024x1024 float32, 10 reps, threads=1
+Result: Threads=1, GFLOPS=22.505, Time=0.954s
+
+--- X100 2T (cpu0-1) ---
+SGEMM 1024x1024 float32, 10 reps, threads=2
+Result: Threads=2, GFLOPS=44.066, Time=0.487s
+
+--- X100 4T (cpu0-3) ---
+SGEMM 1024x1024 float32, 10 reps, threads=4
+Result: Threads=4, GFLOPS=81.741, Time=0.263s
+
+--- X100 8T (cpu0-7) ---
+SGEMM 1024x1024 float32, 10 reps, threads=8
+Result: Threads=8, GFLOPS=105.228, Time=0.204s
+
+
+=== A100 SGEMM 扩展性分析 ===
+
+--- A100 1T (cpu8-8) ---
+Running as unit: sgemm-a100-1t.scope; invocation ID: 5bb73f9c477b496a8d525bdd5ac68ad7
+SGEMM 1024x1024 float32, 10 reps, threads=1
+Result: Threads=1, GFLOPS=5.009, Time=4.287s
+
+--- A100 2T (cpu8-9) ---
+Running as unit: sgemm-a100-2t.scope; invocation ID: eb0a71e498384d27a661ca7b5d79bb2c
+SGEMM 1024x1024 float32, 10 reps, threads=2
+Result: Threads=2, GFLOPS=9.970, Time=2.154s
+
+--- A100 4T (cpu8-11) ---
+Running as unit: sgemm-a100-4t.scope; invocation ID: 3dc6840cf433484d886dbee46d4080e5
+SGEMM 1024x1024 float32, 10 reps, threads=4
+Result: Threads=4, GFLOPS=19.210, Time=1.118s
+
+--- A100 8T (cpu8-15) ---
+Running as unit: sgemm-a100-8t.scope; invocation ID: 3c992fe3405d45eb9e427c53857466f2
+SGEMM 1024x1024 float32, 10 reps, threads=8
+Result: Threads=8, GFLOPS=36.519, Time=0.588s
+
+
+=== perf stat: X100 vs A100 LLC-miss 对比 ===
+
+--- perf stat X100 1T ---
+SGEMM 1024x1024 float32, 10 reps, threads=1
+Result: Threads=1, GFLOPS=22.386, Time=0.959s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         5,305,062      branch-misses                    #    2.83% of all branches           
+       187,576,487      branches                                                              
+     4,126,327,122      instructions                     #    1.06  insn per cycle            
+     3,877,666,418      cycles                                                                
+
+       1.621323093 seconds time elapsed
+
+       1.588821000 seconds user
+       0.032016000 seconds sys
+
+
+
+--- perf stat X100 4T ---
+SGEMM 1024x1024 float32, 10 reps, threads=4
+Result: Threads=4, GFLOPS=80.718, Time=0.266s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         5,399,889      branch-misses                    #    1.44% of all branches           
+       374,407,216      branches                                                              
+     6,051,089,472      instructions                     #    0.95  insn per cycle            
+     6,393,678,732      cycles                                                                
+
+       0.718015478 seconds time elapsed
+
+       2.633665000 seconds user
+       0.035968000 seconds sys
+
+
+
+--- perf stat X100 8T ---
+SGEMM 1024x1024 float32, 10 reps, threads=8
+Result: Threads=8, GFLOPS=146.220, Time=0.147s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         5,421,319      branch-misses                    #    0.89% of all branches           
+       609,002,491      branches                                                              
+     8,465,712,214      instructions                     #    0.87  insn per cycle            
+     9,744,040,779      cycles                                                                
+
+       0.566074974 seconds time elapsed
+
+       4.033311000 seconds user
+       0.031758000 seconds sys
+
+
+
+--- perf stat A100 1T ---
+Running as unit: perfstat-a100-1t.scope; invocation ID: 516c621f76bf4490aab8aad18511f479
+SGEMM 1024x1024 float32, 10 reps, threads=1
+Result: Threads=1, GFLOPS=5.063, Time=4.242s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         7,042,987      branch-misses                    #    3.76% of all branches           
+       187,354,599      branches                                                              
+     4,124,088,692      instructions                     #    0.36  insn per cycle            
+    11,551,961,574      cycles                                                                
+
+       6.423181663 seconds time elapsed
+
+       6.343431000 seconds user
+       0.083992000 seconds sys
+
+
+
+--- perf stat A100 4T ---
+Running as unit: perfstat-a100-4t.scope; invocation ID: 1692d2381c604c1cada3d1611c855d8d
+SGEMM 1024x1024 float32, 10 reps, threads=4
+Result: Threads=4, GFLOPS=19.372, Time=1.109s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         7,140,921      branch-misses                    #    1.86% of all branches           
+       384,269,621      branches                                                              
+     6,156,344,158      instructions                     #    0.44  insn per cycle            
+    13,989,980,617      cycles                                                                
+
+       2.344418749 seconds time elapsed
+
+       7.717771000 seconds user
+       0.064014000 seconds sys
+
+
+
+--- perf stat A100 8T ---
+Running as unit: perfstat-a100-8t.scope; invocation ID: e2ec818e87ba41419657e8a31595f0ce
+SGEMM 1024x1024 float32, 10 reps, threads=8
+Result: Threads=8, GFLOPS=38.224, Time=0.562s
+
+ Performance counter stats for 'python3 /tmp/sgemm_perf.py':
+
+   <not supported>      cache-misses                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      LLC-load-misses                                                       
+         7,150,143      branch-misses                    #    1.13% of all branches           
+       632,561,420      branches                                                              
+     8,715,301,127      instructions                     #    0.51  insn per cycle            
+    16,950,263,980      cycles                                                                
+
+       1.639842940 seconds time elapsed
+
+       9.376626000 seconds user
+       0.052025000 seconds sys
+
+
+
+
+=== CoreMark IPC 对比 ===
+
+--- X100 1T CoreMark perf stat ---
+CoreMark Size    : 666
+CoreMark 1.0 : 16001.280102 / GCC15.2.0 -O2 -O3 -march=rv64gcb_zicond -DMULTITHREAD=8 -DUSE_PTHREAD -lpthread -DPERFORMANCE_RUN=1  -lrt / Heap / 8:PThreads
+   516,151,398,980      instructions                     #    2.01  insn per cycle            
+   256,659,792,401      cycles                                                                
+       548,163,376      branch-misses                                                         
+   <not supported>      cache-misses                                                          
+
+--- A100 1T CoreMark perf stat ---
+
+=== Sysbench CPU perf stat (X100 vs A100) ===
+
+--- X100 1T sysbench perf stat ---
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 10000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  2518.41
+
+General statistics:
+    total time:                          10.0001s
+    total number of events:              25191
+
+Latency (ms):
+         min:                                    0.39
+         avg:                                    0.40
+         max:                                    0.60
+         95th percentile:                        0.40
+         sum:                                 9994.49
+
+Threads fairness:
+    events (avg/stddev):           25191.0000/0.00
+    execution time (avg/stddev):   9.9945/0.00
+
+
+ Performance counter stats for 'sysbench cpu --threads=1 --time=10 run':
+
+    19,414,028,988      instructions                     #    0.81  insn per cycle            
+    24,019,987,341      cycles                                                                
+       143,215,257      branch-misses                    #    2.22% of all branches           
+     6,460,183,027      branches                                                              
+   <not supported>      cache-misses                                                          
+
+      10.006861926 seconds time elapsed
+
+      10.010000000 seconds user
+       0.000000000 seconds sys
+
+
+
+--- A100 1T sysbench perf stat ---
+Running as unit: sysbench-a100-perf.scope; invocation ID: 3107995125ce4cbf89cd0e255c113e89
+taskset: 设置 pid 687921 的亲和力失败: 无效的参数
+
+=== A100 微架构分析完成 ===

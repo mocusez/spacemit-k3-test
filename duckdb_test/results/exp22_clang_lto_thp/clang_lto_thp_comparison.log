@@ -1,0 +1,15 @@
+=== Experiment 22: Clang LTO+THP vs Baseline vs GCC Best Config ===
+Date: CST 2026年03月04日 星期三 20时53分45秒
+V instructions in Clang LTO binary: 265707
+
+SF     Baseline(s)    GCC_Best(s)    ClangLTO(s)    vs_Base    vs_GCC    
+---    -----------    -----------    ----------     -------    -------   
+SF1    31.483132      30.436321      31.029117      1.0146x    .9808x    
+SF3    68.831639      67.259234      67.947690      1.0130x    .9898x    
+SF10   180.711474     177.173243     176.761356     1.0223x    1.0023x   
+
+Compiler binary sizes:
+  GCC baseline:  40M (Exp2)
+  GCC LTO:       33M (Exp17)
+  Clang baseline:44M (Exp1)
+  Clang LTO:     42M

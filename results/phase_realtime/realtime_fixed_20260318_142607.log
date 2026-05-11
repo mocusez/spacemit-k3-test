@@ -1,0 +1,4 @@
+=== Real-time Test (Fixed) ===
+Test 1: Idle (60s)
+WARN: stat /dev/cpu_dma_latency failed: No such file or directory
+T: 0 (1383200) P:99 I:1000 C:  60000 Min:      2 Act:    3 Avg:    6 Max:    1049

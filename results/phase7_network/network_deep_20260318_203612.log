@@ -1,0 +1,21 @@
+[20:36:12] === Round 7: Network Throughput & Stability Test ===
+[20:36:12] Date: CST 2026年03月18日 星期三 20时36分12秒
+[20:36:12] Duration: 4 hours
+[20:36:12] 
+[20:36:12] Network Interface: end1
+[20:36:12] IP Address: 10.0.71.137
+[20:36:12] 
+[20:36:12] === Test 1: Loopback Throughput (4 hours) ===
+[20:36:12] Starting iperf3 server...
+[20:36:14] Running sustained loopback test...
+[20:36:14] Hour 1...
+iperf3: interrupt - the client has terminated by signal Terminated(15)
+Connecting to host 127.0.0.1, port 5201
+[  5] local 127.0.0.1 port 44764 connected to 127.0.0.1 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-60.06  sec  98.4 GBytes  14.1 Gbits/sec   59   5.37 MBytes       
+[  5]  60.06-76.50  sec  14.4 GBytes  7.55 Gbits/sec  109   5.37 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-76.50  sec   113 GBytes  12.7 Gbits/sec  168            sender
+[  5]   0.00-76.50  sec  0.00 Bytes  0.00 bits/sec                  receiver

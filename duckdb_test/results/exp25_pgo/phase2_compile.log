@@ -1,0 +1,1166 @@
+mkdir -p ./build/release && \
+cd build/release && \
+cmake -G "Ninja" -DFORCE_COLORED_OUTPUT=1        -DBUILD_EXTENSIONS="tpch" -DLOCAL_EXTENSION_REPO=""  -DOVERRIDE_GIT_DESCRIBE="v1.4.3-0-g09ea97d0a9" -DDUCKDB_EXPLICIT_VERSION=""  -DCMAKE_BUILD_TYPE=Release ../.. && \
+cmake --build . --config Release
+-- Found Python3: /usr/bin/python3 (found version "3.13.12") found components: Interpreter
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- git hash 09ea97d0a9, version v1.4.3, extension folder v1.4.3
+-- Extensions will be deployed to: /root/duckdb_test/duckdb-1.4.3/build/release/repository
+-- Load extension 'tpch' from '/root/duckdb_test/duckdb-1.4.3/extensions' @ v1.4.3
+-- Load extension 'core_functions' from '/root/duckdb_test/duckdb-1.4.3/extensions' @ v1.4.3
+-- Load extension 'parquet' from '/root/duckdb_test/duckdb-1.4.3/extensions' @ v1.4.3
+-- Load extension 'jemalloc' from '/root/duckdb_test/duckdb-1.4.3/extensions' @ v1.4.3
+-- Extensions linked into DuckDB: [tpch, core_functions, parquet, jemalloc]
+-- Configuring done (5.2s)
+-- Generating done (1.0s)
+-- Build files have been written to: /root/duckdb_test/duckdb-1.4.3/build/release
+[1/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_parser_scansup.cpp.o
+[2/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_nodes_list.cpp.o
+[3/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_nodes_value.cpp.o
+[4/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_nodes_makefuncs.cpp.o
+[5/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/pg_functions.cpp.o
+[6/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/postgres_parser.cpp.o
+[7/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_common_keywords.cpp.o
+[8/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_parser_parser.cpp.o
+[9/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/bitmap256.cc.o
+[10/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_parser_scan.cpp.o
+[11/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/bitstate.cc.o
+[12/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/perl_groups.cc.o
+[13/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/filtered_re2.cc.o
+[14/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/onepass.cc.o
+[15/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/mimics_pcre.cc.o
+[16/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/compile.cc.o
+[17/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/nfa.cc.o
+[18/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/parse.cc.o
+[19/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/dfa.cc.o
+[20/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/re2.cc.o
+[21/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/prefilter.cc.o
+[22/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/unicode_casefold.cc.o
+[23/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/prog.cc.o
+[24/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/unicode_groups.cc.o
+[25/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/util/rune.cc.o
+[26/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/stringpiece.cc.o
+[27/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/set.cc.o
+[28/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/regexp.cc.o
+[29/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/util/strutil.cc.o
+[30/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/simplify.cc.o
+[31/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/tostring.cc.o
+[32/582] Building CXX object third_party/re2/CMakeFiles/duckdb_re2.dir/re2/prefilter_tree.cc.o
+[33/582] Building CXX object third_party/hyperloglog/CMakeFiles/duckdb_hyperloglog.dir/sds.cpp.o
+[34/582] Building CXX object third_party/utf8proc/CMakeFiles/duckdb_utf8proc.dir/utf8proc_wrapper.cpp.o
+[35/582] Building CXX object third_party/skiplist/CMakeFiles/duckdb_skiplistlib.dir/SkipList.cpp.o
+[36/582] Building CXX object third_party/utf8proc/CMakeFiles/duckdb_utf8proc.dir/utf8proc.cpp.o
+[37/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/asn1parse.cpp.o
+[38/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/aes.cpp.o
+[39/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/asn1write.cpp.o
+[40/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/base64.cpp.o
+[41/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/cipher_wrap.cpp.o
+[42/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/cipher.cpp.o
+[43/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/constant_time.cpp.o
+[44/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/md.cpp.o
+[45/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/bignum_core.cpp.o
+[46/582] Building CXX object third_party/hyperloglog/CMakeFiles/duckdb_hyperloglog.dir/hyperloglog.cpp.o
+[47/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/pem.cpp.o
+[48/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/gcm.cpp.o
+[49/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/bignum.cpp.o
+[50/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/oid.cpp.o
+[51/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/pk.cpp.o
+[52/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/pk_wrap.cpp.o
+[53/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/platform.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/mbedtls/library/platform.cpp: In function ‘void mbedtls_platform_teardown(mbedtls_platform_context*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/mbedtls/library/platform.cpp:399:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#third_party#mbedtls#CMakeFiles#duckdb_mbedtls.dir#library#platform.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  399 | }
+      | ^
+[54/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/platform_util.cpp.o
+[55/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/pkparse.cpp.o
+[56/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/rsa_alt_helpers.cpp.o
+[57/582] Building CXX object third_party/libpg_query/CMakeFiles/duckdb_pg_query.dir/src_backend_parser_gram.cpp.o
+[58/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/rsa.cpp.o
+[59/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/mbedtls_wrapper.cpp.o
+[60/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/sha256.cpp.o
+[61/582] Building CXX object third_party/mbedtls/CMakeFiles/duckdb_mbedtls.dir/library/sha1.cpp.o
+[62/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_compress_superblock.cpp.o
+[63/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_compress_sequences.cpp.o
+[64/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_ldm.cpp.o
+[65/582] Building CXX object third_party/miniz/CMakeFiles/duckdb_miniz.dir/miniz.cpp.o
+[66/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/hist.cpp.o
+[67/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstdmt_compress.cpp.o
+[68/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_compress_literals.cpp.o
+[69/582] Building CXX object third_party/fsst/CMakeFiles/duckdb_fsst.dir/libfsst.cpp.o
+[70/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/huf_compress.cpp.o
+[71/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/fse_compress.cpp.o
+[72/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/decompress/zstd_ddict.cpp.o
+[73/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_double_fast.cpp.o
+[74/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_fast.cpp.o
+[75/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/entropy_common.cpp.o
+[76/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/fse_decompress.cpp.o
+[77/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/debug.cpp.o
+[78/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_opt.cpp.o
+[79/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/pool.cpp.o
+[80/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/threading.cpp.o
+[81/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/decompress/zstd_decompress.cpp.o
+[82/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/xxhash.cpp.o
+[83/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/zstd_common.cpp.o
+[84/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/common/error_private.cpp.o
+[85/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_compress.cpp.o
+[86/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/decompress/huf_decompress.cpp.o
+[87/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/deprecated/zbuff_common.cpp.o
+[88/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/dict/fastcover.cpp.o
+[89/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/decompress/zstd_decompress_block.cpp.o
+[90/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/deprecated/zbuff_decompress.cpp.o
+[91/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/deprecated/zbuff_compress.cpp.o
+[92/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/dict/cover.cpp.o
+[93/582] Building CXX object third_party/fmt/CMakeFiles/duckdb_fmt.dir/format.cc.o
+[94/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/dict/zdict.cpp.o
+[95/582] Building CXX object src/optimizer/pullup/CMakeFiles/duckdb_optimizer_pullup.dir/ub_duckdb_optimizer_pullup.cpp.o
+[96/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/dict/divsufsort.cpp.o
+[97/582] Building CXX object src/optimizer/compressed_materialization/CMakeFiles/duckdb_optimizer_compressed_materialization.dir/ub_duckdb_optimizer_compressed_materialization.cpp.o
+[98/582] Building CXX object src/optimizer/matcher/CMakeFiles/duckdb_optimizer_matcher.dir/ub_duckdb_optimizer_matcher.cpp.o
+[99/582] Building CXX object third_party/zstd/CMakeFiles/duckdb_zstd.dir/compress/zstd_lazy.cpp.o
+[100/582] Building CXX object src/optimizer/statistics/expression/CMakeFiles/duckdb_optimizer_statistics_expr.dir/ub_duckdb_optimizer_statistics_expr.cpp.o
+[101/582] Building CXX object third_party/fastpforlib/CMakeFiles/duckdb_fastpforlib.dir/bitpacking.cpp.o
+[102/582] Building CXX object src/optimizer/pushdown/CMakeFiles/duckdb_optimizer_pushdown.dir/ub_duckdb_optimizer_pushdown.cpp.o
+[103/582] Building CXX object src/optimizer/rule/CMakeFiles/duckdb_optimizer_rules.dir/ub_duckdb_optimizer_rules.cpp.o
+[104/582] Building CXX object src/optimizer/statistics/operator/CMakeFiles/duckdb_optimizer_statistics_op.dir/ub_duckdb_optimizer_statistics_op.cpp.o
+[105/582] Building CXX object src/optimizer/join_order/CMakeFiles/duckdb_optimizer_join_order.dir/ub_duckdb_optimizer_join_order.cpp.o
+[106/582] Building CXX object third_party/yyjson/CMakeFiles/duckdb_yyjson.dir/yyjson.cpp.o
+[107/582] Building CXX object src/planner/expression/CMakeFiles/duckdb_planner_expression.dir/ub_duckdb_planner_expression.cpp.o
+[108/582] Building CXX object src/planner/expression_binder/CMakeFiles/duckdb_expression_binders.dir/ub_duckdb_expression_binders.cpp.o
+[109/582] Building CXX object src/planner/filter/CMakeFiles/duckdb_planner_filter.dir/ub_duckdb_planner_filter.cpp.o
+[110/582] Building CXX object src/planner/binder/expression/CMakeFiles/duckdb_bind_expression.dir/ub_duckdb_bind_expression.cpp.o
+[111/582] Building CXX object src/planner/binder/query_node/CMakeFiles/duckdb_bind_query_node.dir/ub_duckdb_bind_query_node.cpp.o
+[112/582] Building CXX object src/parser/constraints/CMakeFiles/duckdb_constraints.dir/ub_duckdb_constraints.cpp.o
+[113/582] Building CXX object src/planner/CMakeFiles/duckdb_planner.dir/ub_duckdb_planner.cpp.o
+[114/582] Building CXX object src/optimizer/CMakeFiles/duckdb_optimizer.dir/ub_duckdb_optimizer.cpp.o
+[115/582] Building CXX object src/planner/subquery/CMakeFiles/duckdb_planner_subquery.dir/ub_duckdb_planner_subquery.cpp.o
+[116/582] Building CXX object src/planner/operator/CMakeFiles/duckdb_planner_operator.dir/ub_duckdb_planner_operator.cpp.o
+[117/582] Building CXX object src/parser/query_node/CMakeFiles/duckdb_query_node.dir/ub_duckdb_query_node.cpp.o
+[118/582] Building CXX object src/planner/binder/tableref/CMakeFiles/duckdb_bind_tableref.dir/ub_duckdb_bind_tableref.cpp.o
+[119/582] Building CXX object src/parser/expression/CMakeFiles/duckdb_expression.dir/ub_duckdb_expression.cpp.o
+[120/582] Building CXX object src/parser/CMakeFiles/duckdb_parser.dir/ub_duckdb_parser.cpp.o
+[121/582] Building CXX object src/parser/tableref/CMakeFiles/duckdb_parser_tableref.dir/ub_duckdb_parser_tableref.cpp.o
+[122/582] Building CXX object src/parser/transform/constraint/CMakeFiles/duckdb_transformer_constraint.dir/ub_duckdb_transformer_constraint.cpp.o
+[123/582] Building CXX object src/parser/statement/CMakeFiles/duckdb_statement.dir/ub_duckdb_statement.cpp.o
+[124/582] Building CXX object src/parser/parsed_data/CMakeFiles/duckdb_parsed_data.dir/ub_duckdb_parsed_data.cpp.o
+[125/582] Building CXX object src/planner/binder/statement/CMakeFiles/duckdb_bind_statement.dir/ub_duckdb_bind_statement.cpp.o
+[126/582] Building CXX object src/function/cast/union/CMakeFiles/duckdb_union_cast.dir/ub_duckdb_union_cast.cpp.o
+[127/582] Building CXX object src/parser/transform/helpers/CMakeFiles/duckdb_transformer_helpers.dir/ub_duckdb_transformer_helpers.cpp.o
+[128/582] Building CXX object src/function/aggregate/CMakeFiles/duckdb_func_aggr.dir/ub_duckdb_func_aggr.cpp.o
+[129/582] Building CXX object src/parser/transform/expression/CMakeFiles/duckdb_transformer_expression.dir/ub_duckdb_transformer_expression.cpp.o
+[130/582] Building CXX object src/parser/transform/tableref/CMakeFiles/duckdb_transformer_tableref.dir/ub_duckdb_transformer_tableref.cpp.o
+[131/582] Building CXX object src/function/pragma/CMakeFiles/duckdb_func_pragma.dir/ub_duckdb_func_pragma.cpp.o
+[132/582] Building CXX object src/function/scalar/date/CMakeFiles/duckdb_func_date.dir/ub_duckdb_func_date.cpp.o
+[133/582] Building CXX object src/parser/transform/statement/CMakeFiles/duckdb_transformer_statement.dir/ub_duckdb_transformer_statement.cpp.o
+[134/582] Building CXX object src/function/scalar/generic/CMakeFiles/duckdb_func_generic_main.dir/ub_duckdb_func_generic_main.cpp.o
+[135/582] Building CXX object src/function/CMakeFiles/duckdb_function.dir/ub_duckdb_function.cpp.o
+[136/582] Building CXX object src/function/scalar/map/CMakeFiles/duckdb_function_map.dir/ub_duckdb_function_map.cpp.o
+[137/582] Building CXX object src/function/scalar/CMakeFiles/duckdb_func_scalar.dir/ub_duckdb_func_scalar.cpp.o
+[138/582] Building CXX object src/function/cast/variant/CMakeFiles/duckdb_variant_cast.dir/ub_duckdb_variant_cast.cpp.o
+[139/582] Building CXX object src/function/scalar/sequence/CMakeFiles/duckdb_func_seq.dir/ub_duckdb_func_seq.cpp.o
+[140/582] Building CXX object src/function/scalar/compressed_materialization/CMakeFiles/duckdb_func_compressed_materialization.dir/ub_duckdb_func_compressed_materialization.cpp.o
+[141/582] Building CXX object src/function/scalar/string/regexp/CMakeFiles/duckdb_func_string_regexp.dir/ub_duckdb_func_string_regexp.cpp.o
+[142/582] Building CXX object src/function/aggregate/distributive/CMakeFiles/duckdb_aggr_distr.dir/ub_duckdb_aggr_distr.cpp.o
+[143/582] Building CXX object src/function/scalar/list/CMakeFiles/duckdb_func_list_nested.dir/ub_duckdb_func_list_nested.cpp.o
+[144/582] Building CXX object src/function/scalar/variant/CMakeFiles/duckdb_func_variant_main.dir/ub_duckdb_func_variant_main.cpp.o
+[145/582] Building CXX object src/function/table/version/CMakeFiles/duckdb_func_table_version.dir/ub_duckdb_func_table_version.cpp.o
+[146/582] Building CXX object src/function/table/arrow/CMakeFiles/duckdb_arrow_conversion.dir/ub_duckdb_arrow_conversion.cpp.o
+[147/582] Building CXX object src/function/scalar/system/CMakeFiles/duckdb_func_system.dir/ub_duckdb_func_system.cpp.o
+[148/582] Building CXX object src/function/scalar/struct/CMakeFiles/duckdb_func_struct_main.dir/ub_duckdb_func_struct_main.cpp.o
+[149/582] Building CXX object src/catalog/catalog_entry/dependency/CMakeFiles/duckdb_catalog_entries_dependency.dir/ub_duckdb_catalog_entries_dependency.cpp.o
+[150/582] Building CXX object src/function/scalar/string/CMakeFiles/duckdb_func_string_main.dir/ub_duckdb_func_string_main.cpp.o
+[151/582] Building CXX object src/catalog/default/CMakeFiles/duckdb_catalog_default_entries.dir/ub_duckdb_catalog_default_entries.cpp.o
+[152/582] Building CXX object src/common/adbc/nanoarrow/CMakeFiles/duckdb_adbc_nanoarrow.dir/ub_duckdb_adbc_nanoarrow.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/src/common/adbc/nanoarrow/ub_duckdb_adbc_nanoarrow.cpp:5:
+/root/duckdb_test/duckdb-1.4.3/src/common/adbc/nanoarrow/single_batch_array_stream.cpp: In member function ‘void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = const char*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’:
+/root/duckdb_test/duckdb-1.4.3/src/common/adbc/nanoarrow/single_batch_array_stream.cpp:84:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#src#common#adbc#nanoarrow#CMakeFiles#duckdb_adbc_nanoarrow.dir#ub_duckdb_adbc_nanoarrow.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   84 | } // namespace duckdb_adbc
+      | ^
+[153/582] Building CXX object src/common/adbc/CMakeFiles/duckdb_adbc.dir/ub_duckdb_adbc.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/src/common/adbc/ub_duckdb_adbc.cpp:3:
+/root/duckdb_test/duckdb-1.4.3/src/common/adbc/driver_manager.cpp: In function ‘void std::__relocate_object_a(_Tp*, _Up*, _Allocator&) [with _Tp = duckdb::ExceptionFormatValue; _Up = duckdb::ExceptionFormatValue; _Allocator = allocator<duckdb::ExceptionFormatValue>]’:
+/root/duckdb_test/duckdb-1.4.3/src/common/adbc/driver_manager.cpp:1626:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#src#common#adbc#CMakeFiles#duckdb_adbc.dir#ub_duckdb_adbc.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1626 | }
+      | ^
+[154/582] Building CXX object src/catalog/CMakeFiles/duckdb_catalog.dir/ub_duckdb_catalog.cpp.o
+[155/582] Building CXX object src/function/window/CMakeFiles/duckdb_func_window.dir/ub_duckdb_func_window.cpp.o
+[156/582] Building CXX object src/common/crypto/CMakeFiles/duckdb_common_crypto.dir/ub_duckdb_common_crypto.cpp.o
+[157/582] Building CXX object src/function/table/system/CMakeFiles/duckdb_table_func_system.dir/ub_duckdb_table_func_system.cpp.o
+[158/582] Building CXX object src/common/arrow/appender/CMakeFiles/duckdb_common_arrow_appender.dir/ub_duckdb_common_arrow_appender.cpp.o
+[159/582] Building CXX object src/common/exception/CMakeFiles/duckdb_common_exception.dir/ub_duckdb_common_exception.cpp.o
+[160/582] Building CXX object src/catalog/catalog_entry/CMakeFiles/duckdb_catalog_entries.dir/ub_duckdb_catalog_entries.cpp.o
+[161/582] Building CXX object src/common/enums/CMakeFiles/duckdb_common_enums.dir/ub_duckdb_common_enums.cpp.o
+[162/582] Building CXX object src/function/table/CMakeFiles/duckdb_func_table.dir/ub_duckdb_func_table.cpp.o
+[163/582] Building CXX object src/common/progress_bar/CMakeFiles/duckdb_progress_bar.dir/ub_duckdb_progress_bar.cpp.o
+[164/582] Building CXX object src/common/arrow/CMakeFiles/duckdb_common_arrow.dir/ub_duckdb_common_arrow.cpp.o
+[165/582] Building CXX object src/function/cast/CMakeFiles/duckdb_func_cast.dir/ub_duckdb_func_cast.cpp.o
+[166/582] Building CXX object src/function/scalar/operator/CMakeFiles/duckdb_func_ops_main.dir/ub_duckdb_func_ops_main.cpp.o
+[167/582] Building CXX object src/common/serializer/CMakeFiles/duckdb_common_serializer.dir/ub_duckdb_common_serializer.cpp.o
+[168/582] Building CXX object src/common/tree_renderer/CMakeFiles/duckdb_common_tree_renderer.dir/ub_duckdb_common_tree_renderer.cpp.o
+[169/582] Building CXX object src/common/multi_file/CMakeFiles/duckdb_common_multi_file.dir/ub_duckdb_common_multi_file.cpp.o
+[170/582] Building CXX object src/common/value_operations/CMakeFiles/duckdb_value_operations.dir/ub_duckdb_value_operations.cpp.o
+[171/582] Building CXX object src/common/operator/CMakeFiles/duckdb_common_operators.dir/ub_duckdb_common_operators.cpp.o
+[172/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/boolean_operators.cpp.o
+[173/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/vector_cast.cpp.o
+[174/582] Building CXX object src/common/sort/CMakeFiles/duckdb_sort.dir/ub_duckdb_sort.cpp.o
+[175/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/generators.cpp.o
+[176/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/vector_copy.cpp.o
+[177/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/vector_storage.cpp.o
+[178/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/null_operations.cpp.o
+[179/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/numeric_inplace_operators.cpp.o
+[180/582] Building CXX object src/common/types/column/CMakeFiles/duckdb_common_types_column.dir/ub_duckdb_common_types_column.cpp.o
+[181/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/vector_hash.cpp.o
+[182/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/comparison_operators.cpp.o
+[183/582] Building CXX object src/common/CMakeFiles/duckdb_common.dir/ub_duckdb_common.cpp.o
+[184/582] Building CXX object src/common/types/row/CMakeFiles/duckdb_common_types_row.dir/ub_duckdb_common_types_row.cpp.o
+[185/582] Building CXX object src/common/row_operations/CMakeFiles/duckdb_row_operations.dir/ub_duckdb_row_operations.cpp.o
+[186/582] Building CXX object src/logging/CMakeFiles/duckdb_logging.dir/ub_duckdb_logging.cpp.o
+[187/582] Building CXX object src/execution/operator/csv_scanner/buffer_manager/CMakeFiles/duckdb_csv_buffer_manager.dir/ub_duckdb_csv_buffer_manager.cpp.o
+[188/582] Building CXX object src/execution/nested_loop_join/CMakeFiles/duckdb_nested_loop_join.dir/ub_duckdb_nested_loop_join.cpp.o
+[189/582] Building CXX object src/execution/operator/csv_scanner/encode/CMakeFiles/duckdb_csv_encode.dir/ub_duckdb_csv_encode.cpp.o
+[190/582] Building CXX object src/execution/CMakeFiles/duckdb_execution.dir/ub_duckdb_execution.cpp.o
+[191/582] Building CXX object src/common/types/CMakeFiles/duckdb_common_types.dir/ub_duckdb_common_types.cpp.o
+[192/582] Building CXX object src/common/vector_operations/CMakeFiles/duckdb_vector_operations.dir/is_distinct_from.cpp.o
+[193/582] Building CXX object src/execution/operator/csv_scanner/state_machine/CMakeFiles/duckdb_csv_state_machine.dir/ub_duckdb_csv_state_machine.cpp.o
+[194/582] Building CXX object src/execution/operator/aggregate/CMakeFiles/duckdb_operator_aggregate.dir/ub_duckdb_operator_aggregate.cpp.o
+[195/582] Building CXX object src/execution/operator/filter/CMakeFiles/duckdb_operator_filter.dir/ub_duckdb_operator_filter.cpp.o
+[196/582] Building CXX object src/execution/operator/csv_scanner/table_function/CMakeFiles/duckdb_operator_csv_table_function.dir/ub_duckdb_operator_csv_table_function.cpp.o
+[197/582] Building CXX object src/execution/operator/csv_scanner/scanner/CMakeFiles/duckdb_csv_scanner.dir/ub_duckdb_csv_scanner.cpp.o
+[198/582] Building CXX object src/execution/operator/csv_scanner/util/CMakeFiles/duckdb_csv_util.dir/ub_duckdb_csv_util.cpp.o
+[199/582] Building CXX object src/execution/operator/order/CMakeFiles/duckdb_operator_order.dir/ub_duckdb_operator_order.cpp.o
+[200/582] Building CXX object src/execution/operator/csv_scanner/sniffer/CMakeFiles/duckdb_csv_sniffer.dir/ub_duckdb_csv_sniffer.cpp.o
+[201/582] Building CXX object src/execution/operator/projection/CMakeFiles/duckdb_operator_projection.dir/ub_duckdb_operator_projection.cpp.o
+[202/582] Building CXX object src/execution/operator/helper/CMakeFiles/duckdb_operator_helper.dir/ub_duckdb_operator_helper.cpp.o
+[203/582] Building CXX object src/common/sorting/CMakeFiles/duckdb_sorting.dir/ub_duckdb_sorting.cpp.o
+[204/582] Building CXX object src/execution/operator/scan/CMakeFiles/duckdb_operator_scan.dir/ub_duckdb_operator_scan.cpp.o
+[205/582] Building CXX object src/execution/operator/set/CMakeFiles/duckdb_operator_set.dir/ub_duckdb_operator_set.cpp.o
+[206/582] Building CXX object src/execution/sample/CMakeFiles/duckdb_sample.dir/ub_duckdb_sample.cpp.o
+[207/582] Building CXX object src/execution/operator/schema/CMakeFiles/duckdb_operator_schema.dir/ub_duckdb_operator_schema.cpp.o
+[208/582] Building CXX object src/execution/index/CMakeFiles/duckdb_execution_index.dir/ub_duckdb_execution_index.cpp.o
+[209/582] Building CXX object src/execution/expression_executor/CMakeFiles/duckdb_expression_executor.dir/ub_duckdb_expression_executor.cpp.o
+[210/582] Building CXX object src/execution/operator/join/CMakeFiles/duckdb_operator_join.dir/ub_duckdb_operator_join.cpp.o
+[211/582] Building CXX object src/main/capi/cast/CMakeFiles/duckdb_main_capi_cast.dir/ub_duckdb_main_capi_cast.cpp.o
+[212/582] Building CXX object src/main/extension/CMakeFiles/duckdb_generated_extension_loader.dir/__/__/__/codegen/src/generated_extension_loader.cpp.o
+[213/582] Building CXX object src/execution/index/art/CMakeFiles/duckdb_execution_index_art.dir/ub_duckdb_execution_index_art.cpp.o
+[214/582] Building CXX object src/main/extension/CMakeFiles/duckdb_main_extension.dir/extension_alias.cpp.o
+[215/582] Building CXX object src/execution/operator/persistent/CMakeFiles/duckdb_operator_persistent.dir/ub_duckdb_operator_persistent.cpp.o
+[216/582] Building CXX object src/execution/physical_plan/CMakeFiles/duckdb_physical_plan.dir/ub_duckdb_physical_plan.cpp.o
+[217/582] Building CXX object src/main/extension/CMakeFiles/duckdb_main_extension.dir/extension_helper.cpp.o
+[218/582] Building CXX object src/main/extension/CMakeFiles/duckdb_main_extension.dir/extension_install.cpp.o
+[219/582] Building CXX object src/main/extension/CMakeFiles/duckdb_main_extension.dir/extension_load.cpp.o
+[220/582] Building CXX object src/main/extension/CMakeFiles/duckdb_main_extension.dir/extension_loader.cpp.o
+[221/582] Building CXX object src/main/buffered_data/CMakeFiles/duckdb_main_buffered_data.dir/ub_duckdb_main_buffered_data.cpp.o
+[222/582] Building CXX object src/main/capi/CMakeFiles/duckdb_main_capi.dir/ub_duckdb_main_capi.cpp.o
+[223/582] Building CXX object src/main/chunk_scan_state/CMakeFiles/duckdb_main_chunk_scan_state.dir/ub_duckdb_main_chunk_scan_state.cpp.o
+[224/582] Building CXX object src/main/secret/CMakeFiles/duckdb_main_secret.dir/ub_duckdb_main_secret.cpp.o
+[225/582] Building CXX object src/main/settings/CMakeFiles/duckdb_main_settings.dir/ub_duckdb_main_settings.cpp.o
+[226/582] Building CXX object src/storage/buffer/CMakeFiles/duckdb_storage_buffer.dir/ub_duckdb_storage_buffer.cpp.o
+[227/582] Building CXX object src/main/http/CMakeFiles/duckdb_common_http.dir/ub_duckdb_common_http.cpp.o
+[228/582] Building CXX object src/main/relation/CMakeFiles/duckdb_main_relation.dir/ub_duckdb_main_relation.cpp.o
+[229/582] Building CXX object src/storage/checkpoint/CMakeFiles/duckdb_storage_checkpoint.dir/ub_duckdb_storage_checkpoint.cpp.o
+[230/582] Building CXX object src/storage/compression/chimp/CMakeFiles/duckdb_storage_compression_chimp.dir/ub_duckdb_storage_compression_chimp.cpp.o
+[231/582] Building CXX object src/storage/compression/alp/CMakeFiles/duckdb_storage_compression_alp.dir/ub_duckdb_storage_compression_alp.cpp.o
+[232/582] Building CXX object src/parallel/CMakeFiles/duckdb_parallel.dir/ub_duckdb_parallel.cpp.o
+In file included from /usr/include/c++/15/bits/shared_ptr_atomic.h:33,
+                 from /usr/include/c++/15/memory:83,
+                 from /root/duckdb_test/duckdb-1.4.3/src/include/duckdb/common/constants.hpp:11,
+                 from /root/duckdb_test/duckdb-1.4.3/src/include/duckdb/common/common.hpp:11,
+                 from /root/duckdb_test/duckdb-1.4.3/src/include/duckdb/execution/executor.hpp:11,
+                 from /root/duckdb_test/duckdb-1.4.3/src/include/duckdb/parallel/event.hpp:11,
+                 from /root/duckdb_test/duckdb-1.4.3/src/include/duckdb/parallel/base_pipeline_event.hpp:11,
+                 from /root/duckdb_test/duckdb-1.4.3/src/parallel/base_pipeline_event.cpp:1,
+                 from /root/duckdb_test/duckdb-1.4.3/build/release/src/parallel/ub_duckdb_parallel.cpp:2:
+In member function ‘std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = long unsigned int]’,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::ExplicitProducer::dequeue(U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1903:36,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::try_dequeue_from_producer(const producer_token_t&, U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1225:68,
+    inlined from ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’ at /root/duckdb_test/duckdb-1.4.3/src/parallel/task_scheduler.cpp:99:34:
+/usr/include/c++/15/bits/atomic_base.h:501:31: warning: ‘long unsigned int __atomic_load_8(const volatile void*, int)’ writing 8 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
+  501 |         return __atomic_load_n(&_M_i, int(__m));
+      |                ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+In member function ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’:
+cc1plus: note: destination object is likely at address zero
+In member function ‘std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = long unsigned int]’,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::ExplicitProducer::dequeue(U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1904:50,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::try_dequeue_from_producer(const producer_token_t&, U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1225:68,
+    inlined from ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’ at /root/duckdb_test/duckdb-1.4.3/src/parallel/task_scheduler.cpp:99:34:
+/usr/include/c++/15/bits/atomic_base.h:501:31: warning: ‘long unsigned int __atomic_load_8(const volatile void*, int)’ writing 8 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
+  501 |         return __atomic_load_n(&_M_i, int(__m));
+      |                ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+In member function ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’:
+cc1plus: note: destination object is likely at address zero
+In member function ‘std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = long unsigned int]’,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::ExplicitProducer::dequeue(U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1905:78,
+    inlined from ‘bool duckdb_moodycamel::ConcurrentQueue<T, Traits>::try_dequeue_from_producer(const producer_token_t&, U&) [with U = duckdb::shared_ptr<duckdb::Task, true>; T = duckdb::shared_ptr<duckdb::Task, true>; Traits = duckdb_moodycamel::ConcurrentQueueDefaultTraits]’ at /root/duckdb_test/duckdb-1.4.3/third_party/concurrentqueue/concurrentqueue.h:1225:68,
+    inlined from ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’ at /root/duckdb_test/duckdb-1.4.3/src/parallel/task_scheduler.cpp:99:34:
+/usr/include/c++/15/bits/atomic_base.h:501:31: warning: ‘long unsigned int __atomic_load_8(const volatile void*, int)’ writing 8 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
+  501 |         return __atomic_load_n(&_M_i, int(__m));
+      |                ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+In member function ‘bool duckdb::ConcurrentQueue::DequeueFromProducer(duckdb::ProducerToken&, duckdb::shared_ptr<duckdb::Task, true>&)’:
+cc1plus: note: destination object is likely at address zero
+[233/582] Building CXX object src/storage/compression/dictionary/CMakeFiles/duckdb_storage_compression_dictionary.dir/ub_duckdb_storage_compression_dictionary.cpp.o
+[234/582] Building CXX object src/storage/compression/dict_fsst/CMakeFiles/duckdb_storage_compression_dict_fsst.dir/ub_duckdb_storage_compression_dict_fsst.cpp.o
+[235/582] Building CXX object src/storage/compression/roaring/CMakeFiles/duckdb_storage_compression_roaring.dir/ub_duckdb_storage_compression_roaring.cpp.o
+[236/582] Building CXX object src/storage/metadata/CMakeFiles/duckdb_storage_metadata.dir/ub_duckdb_storage_metadata.cpp.o
+[237/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/copied_statement_verifier.cpp.o
+[238/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/external_statement_verifier.cpp.o
+[239/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/fetch_row_verifier.cpp.o
+[240/582] Building CXX object src/storage/statistics/CMakeFiles/duckdb_storage_statistics.dir/ub_duckdb_storage_statistics.cpp.o
+[241/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/explain_statement_verifier.cpp.o
+[242/582] Building CXX object src/transaction/CMakeFiles/duckdb_transaction.dir/ub_duckdb_transaction.cpp.o
+[243/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/prepared_statement_verifier.cpp.o
+[244/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/deserialized_statement_verifier.cpp.o
+[245/582] Building CXX object src/storage/CMakeFiles/duckdb_storage.dir/ub_duckdb_storage.cpp.o
+[246/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/dbgen_gunk.cpp.o
+[247/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/statement_verifier.cpp.o
+[248/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/bm_utils.cpp.o
+[249/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/build.cpp.o
+[250/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/permute.cpp.o
+[251/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/rng64.cpp.o
+[252/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/speed_seed.cpp.o
+[253/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/rnd.cpp.o
+[254/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/text.cpp.o
+[255/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/parsed_statement_verifier.cpp.o
+[256/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/unoptimized_statement_verifier.cpp.o
+[257/582] Building CXX object src/verification/CMakeFiles/duckdb_verification.dir/no_operator_caching_verifier.cpp.o
+[258/582] Building CXX object src/main/CMakeFiles/duckdb_main.dir/ub_duckdb_main.cpp.o
+[259/582] Building CXX object src/storage/compression/CMakeFiles/duckdb_storage_compression.dir/ub_duckdb_storage_compression.cpp.o
+[260/582] Building CXX object extension/core_functions/aggregate/regression/CMakeFiles/duckdb_core_functions_regression.dir/ub_duckdb_core_functions_regression.cpp.o
+[261/582] Building CXX object extension/core_functions/aggregate/algebraic/CMakeFiles/duckdb_core_functions_algebraic.dir/ub_duckdb_core_functions_algebraic.cpp.o
+[262/582] Building CXX object extension/core_functions/scalar/bit/CMakeFiles/duckdb_core_functions_bit.dir/ub_duckdb_core_functions_bit.cpp.o
+[263/582] Building CXX object extension/tpch/dbgen/CMakeFiles/dbgen.dir/dbgen.cpp.o
+[264/582] Building CXX object extension/core_functions/scalar/blob/CMakeFiles/duckdb_core_functions_blob.dir/ub_duckdb_core_functions_blob.cpp.o
+[265/582] Building CXX object extension/core_functions/scalar/debug/CMakeFiles/duckdb_core_functions_debug.dir/ub_duckdb_core_functions_debug.cpp.o
+[266/582] Building CXX object src/storage/serialization/CMakeFiles/duckdb_storage_serialization.dir/ub_duckdb_storage_serialization.cpp.o
+[267/582] Building CXX object extension/core_functions/scalar/enum/CMakeFiles/duckdb_core_functions_enum.dir/ub_duckdb_core_functions_enum.cpp.o
+[268/582] Building CXX object extension/core_functions/scalar/array/CMakeFiles/duckdb_core_functions_array.dir/ub_duckdb_core_functions_array.cpp.o
+[269/582] Building CXX object src/storage/table/CMakeFiles/duckdb_storage_table.dir/ub_duckdb_storage_table.cpp.o
+[270/582] Building CXX object extension/core_functions/scalar/map/CMakeFiles/duckdb_core_functions_map.dir/ub_duckdb_core_functions_map.cpp.o
+[271/582] Building CXX object extension/core_functions/scalar/generic/CMakeFiles/duckdb_core_functions_generic.dir/ub_duckdb_core_functions_generic.cpp.o
+[272/582] Building CXX object extension/core_functions/aggregate/nested/CMakeFiles/duckdb_core_functions_nested.dir/ub_duckdb_core_functions_nested.cpp.o
+[273/582] Building CXX object extension/core_functions/scalar/random/CMakeFiles/duckdb_core_functions_random.dir/ub_duckdb_core_functions_random.cpp.o
+[274/582] Building CXX object extension/core_functions/scalar/operators/CMakeFiles/duckdb_core_functions_operators.dir/ub_duckdb_core_functions_operators.cpp.o
+[275/582] Building CXX object extension/core_functions/scalar/struct/CMakeFiles/duckdb_core_functions_struct.dir/ub_duckdb_core_functions_struct.cpp.o
+[276/582] Building CXX object extension/core_functions/scalar/union/CMakeFiles/duckdb_core_functions_union.dir/ub_duckdb_core_functions_union.cpp.o
+[277/582] Building CXX object extension/core_functions/scalar/list/CMakeFiles/duckdb_core_functions_list.dir/ub_duckdb_core_functions_list.cpp.o
+[278/582] Building CXX object extension/core_functions/scalar/math/CMakeFiles/duckdb_core_functions_math.dir/ub_duckdb_core_functions_math.cpp.o
+[279/582] Building CXX object extension/parquet/decoder/CMakeFiles/duckdb_parquet_decoders.dir/ub_duckdb_parquet_decoders.cpp.o
+[280/582] Building CXX object extension/jemalloc/CMakeFiles/jemalloc_extension.dir/jemalloc_extension.cpp.o
+[281/582] Building CXX object extension/parquet/reader/CMakeFiles/duckdb_parquet_readers.dir/ub_duckdb_parquet_readers.cpp.o
+[282/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/arena.c.o
+[283/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/background_thread.c.o
+[284/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/batcher.c.o
+[285/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/bin.c.o
+[286/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/bin_info.c.o
+[287/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/base.c.o
+[288/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/bitmap.c.o
+[289/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/cache_bin.c.o
+[290/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/buf_writer.c.o
+[291/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/counter.c.o
+[292/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/jemalloc.c.o
+[293/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/div.c.o
+[294/582] Building CXX object extension/parquet/writer/CMakeFiles/duckdb_parquet_writers.dir/ub_duckdb_parquet_writers.cpp.o
+[295/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/ckh.c.o
+[296/582] Building CXX object extension/parquet/reader/variant/CMakeFiles/duckdb_parquet_reader_variant.dir/ub_duckdb_parquet_reader_variant.cpp.o
+[297/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/decay.c.o
+[298/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/ecache.c.o
+[299/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/edata_cache.c.o
+[300/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/ehooks.c.o
+[301/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/exp_grow.c.o
+[302/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/eset.c.o
+[303/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/edata.c.o
+[304/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/emap.c.o
+[305/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/extent_mmap.c.o
+[306/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/extent_dss.c.o
+[307/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/extent.c.o
+[308/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/fxp.c.o
+[309/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/san.c.o
+[310/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/hook.c.o
+[311/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/san_bump.c.o
+[312/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/hpa_hooks.c.o
+[313/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/inspect.c.o
+[314/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/hpa.c.o
+[315/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/log.c.o
+[316/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/hpdata.c.o
+[317/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/large.c.o
+[318/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/mutex.c.o
+[319/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/nstime.c.o
+[320/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/malloc_io.c.o
+[321/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/pa.c.o
+[322/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/pai.c.o
+[323/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/pa_extra.c.o
+[324/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/pages.c.o
+[325/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof.c.o
+[326/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/peak_event.c.o
+[327/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/pac.c.o
+[328/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof_log.c.o
+[329/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof_stats.c.o
+[330/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof_recent.c.o
+[331/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof_sys.c.o
+[332/582] Building CXX object extension/core_functions/scalar/string/CMakeFiles/duckdb_core_functions_string.dir/ub_duckdb_core_functions_string.cpp.o
+[333/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/prof_data.c.o
+[334/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/rtree.c.o
+[335/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/sc.c.o
+[336/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/safety_check.c.o
+[337/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/psset.c.o
+[338/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/test_hooks.c.o
+[339/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/sz.c.o
+[340/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/sec.c.o
+[341/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/ticker.c.o
+[342/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/thread_event.c.o
+[343/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/tsd.c.o
+[344/582] Linking CXX static library third_party/fmt/libduckdb_fmt.a
+[345/582] Linking CXX static library third_party/libpg_query/libduckdb_pg_query.a
+[346/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/util.c.o
+[347/582] Linking CXX static library third_party/miniz/libduckdb_miniz.a
+[348/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/witness.c.o
+[349/582] Linking CXX static library third_party/re2/libduckdb_re2.a
+[350/582] Linking CXX static library third_party/hyperloglog/libduckdb_hyperloglog.a
+[351/582] Linking CXX static library third_party/utf8proc/libduckdb_utf8proc.a
+[352/582] Linking CXX static library third_party/skiplist/libduckdb_skiplistlib.a
+[353/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/zone.c.o
+[354/582] Linking CXX static library third_party/fastpforlib/libduckdb_fastpforlib.a
+[355/582] Linking CXX static library third_party/fsst/libduckdb_fsst.a
+[356/582] Linking CXX static library third_party/mbedtls/libduckdb_mbedtls.a
+[357/582] Linking CXX static library third_party/yyjson/libduckdb_yyjson.a
+[358/582] Linking CXX static library third_party/zstd/libduckdb_zstd.a
+[359/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/ctl.c.o
+[360/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/tcache.c.o
+[361/582] Building C object extension/jemalloc/jemalloc/CMakeFiles/jemalloc.dir/src/stats.c.o
+[362/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_float16.cpp.o
+[363/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_file_metadata_cache.cpp.o
+[364/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_crypto.cpp.o
+[365/582] Building CXX object extension/core_functions/scalar/date/CMakeFiles/duckdb_core_functions_date.dir/ub_duckdb_core_functions_date.cpp.o
+[366/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_extension.cpp.o
+[367/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/column_reader.cpp.o
+[368/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_multi_file_info.cpp.o
+[369/582] Building CXX object extension/core_functions/aggregate/holistic/CMakeFiles/duckdb_core_functions_holistic.dir/ub_duckdb_core_functions_holistic.cpp.o
+[370/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_metadata.cpp.o
+[371/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_timestamp.cpp.o
+[372/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/thrift/thrift/protocol/TProtocol.cpp.o
+[373/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_statistics.cpp.o
+[374/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/thrift/thrift/transport/TTransportException.cpp.o
+[375/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/thrift/thrift/transport/TBufferTransports.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TBufferTransports.cpp: In member function ‘void duckdb_apache::thrift::transport::TVirtualTransport<Transport_, Super_>::consume_virt(uint32_t) [with Transport_ = duckdb_apache::thrift::transport::TMemoryBuffer; Super_ = duckdb_apache::thrift::transport::TBufferBase]’:
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TBufferTransports.cpp:139:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_extension.dir#__#__#third_party#thrift#thrift#transport#TBufferTransports.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  139 | } // duckdb_apache::thrift::transport
+      | ^
+[376/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/snappy/snappy-sinksource.cc.o
+[377/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/serialize_parquet.cpp.o
+[378/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/dictionary_hash.cpp.o
+[379/582] Building CXX object extension/core_functions/aggregate/distributive/CMakeFiles/duckdb_core_functions_distributive.dir/ub_duckdb_core_functions_distributive.cpp.o
+[380/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/lz4/lz4.cpp.o
+[381/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_reader.cpp.o
+[382/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/snappy/snappy.cc.o
+[383/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/memory.cpp.o
+[384/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/histogram.cpp.o
+[385/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/entropy_encode.cpp.o
+[386/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/compound_dictionary.cpp.o
+[387/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/zstd_file_system.cpp.o
+[388/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/command.cpp.o
+[389/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/backward_references_hq.cpp.o
+[390/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/column_writer.cpp.o
+[391/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/utf8_util.cpp.o
+[392/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/encoder_dict.cpp.o
+[393/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/block_splitter.cpp.o
+[394/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/fast_log.cpp.o
+[395/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/cluster.cpp.o
+[396/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/compress_fragment_two_pass.cpp.o
+[397/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/literal_cost.cpp.o
+[398/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/bit_cost.cpp.o
+[399/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/static_dict.cpp.o
+[400/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/dictionary.cpp.o
+[401/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/constants.cpp.o
+[402/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/platform.cpp.o
+[403/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/transform.cpp.o
+[404/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/context.cpp.o
+[405/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/common/shared_dictionary.cpp.o
+[406/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/brotli_bit_stream.cpp.o
+[407/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/dec/state.cpp.o
+[408/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/encode.cpp.o
+[409/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/dec/bit_reader.cpp.o
+[410/582] Linking CXX static library extension/jemalloc/libjemalloc_extension.a
+[411/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/dec/huffman.cpp.o
+[412/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/parquet_writer.cpp.o
+[413/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/compress_fragment.cpp.o
+[414/582] Building CXX object CMakeFiles/duckdb_platform_binary.dir/tools/utils/test_platform.cpp.o
+[415/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/metablock.cpp.o
+[416/582] Linking CXX executable duckdb_platform_binary
+[417/582] Generating duckdb_platform_out
+[418/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/dec/decode.cpp.o
+[419/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/geo_parquet.cpp.o
+[420/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/parquet/parquet_types.cpp.o
+[421/582] Building C object tools/sqlite3_api_wrapper/sqlite3/CMakeFiles/sqlite3_api_wrapper_sqlite3.dir/printf.c.o
+[422/582] Building C object tools/sqlite3_api_wrapper/sqlite3/CMakeFiles/sqlite3_api_wrapper_sqlite3.dir/strglob.c.o
+[423/582] Building CXX object extension/parquet/CMakeFiles/parquet_extension.dir/__/__/third_party/brotli/enc/backward_references.cpp.o
+[424/582] Linking CXX static library extension/parquet/libparquet_extension.a
+[425/582] Building CXX object extension/tpch/CMakeFiles/tpch_extension.dir/tpch_extension.cpp.o
+[426/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_extension.dir/core_functions_extension.cpp.o
+[427/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_extension.dir/function_list.cpp.o
+[428/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/sqlite3_api_wrapper_static.dir/shell_extension.cpp.o
+[429/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/sqlite3_api_wrapper_static.dir/sqlite3_api_wrapper.cpp.o
+[430/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_extension.dir/lambda_functions.cpp.o
+[431/582] Linking CXX static library extension/core_functions/libcore_functions_extension.a
+[432/582] Linking CXX static library extension/tpch/libtpch_extension.a
+[433/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/sqlite3_api_wrapper.dir/shell_extension.cpp.o
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/shell_extension.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/shell_extension.cpp:45:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#tools#sqlite3_api_wrapper#CMakeFiles#sqlite3_api_wrapper.dir#shell_extension.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   45 | } // namespace duckdb
+      | ^
+[434/582] Linking CXX static library src/libduckdb_static.a
+[435/582] Building CXX object tools/sqlite3_api_wrapper/sqlite3_udf_api/CMakeFiles/sqlite3_udf_api.dir/sqlite3_udf_wrapper.cpp.o
+[436/582] Building CXX object tools/sqlite3_api_wrapper/sqlite3_udf_api/CMakeFiles/sqlite3_udf_api.dir/cast_sqlite.cpp.o
+[437/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/sqlite3_api_wrapper.dir/sqlite3_api_wrapper.cpp.o
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/sqlite3_api_wrapper.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/sqlite3_api_wrapper.cpp:2188:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#tools#sqlite3_api_wrapper#CMakeFiles#sqlite3_api_wrapper.dir#sqlite3_api_wrapper.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 2188 | }
+      | ^
+[438/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_loadable_extension.dir/function_list.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/function_list.cpp: In static member function ‘static const duckdb::StaticFunctionDefinition* duckdb::CoreFunctionList::GetFunctionList()’:
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/function_list.cpp:416:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#core_functions#CMakeFiles#core_functions_loadable_extension.dir#function_list.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  416 | } // namespace duckdb
+      | ^
+[439/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_loadable_extension.dir/core_functions_extension.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/core_functions_extension.cpp: In destructor ‘virtual duckdb::CoreFunctionsExtension::~CoreFunctionsExtension()’:
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/core_functions_extension.cpp:33:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#core_functions#CMakeFiles#core_functions_loadable_extension.dir#core_functions_extension.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   33 | }
+      | ^
+[440/582] Linking CXX shared library src/libduckdb.so
+[441/582] Building CXX object extension/tpch/CMakeFiles/tpch_loadable_extension.dir/tpch_extension.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/tpch/tpch_extension.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/tpch/tpch_extension.cpp:217:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#tpch#CMakeFiles#tpch_loadable_extension.dir#tpch_extension.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  217 | }
+      | ^
+[442/582] Building CXX object extension/core_functions/CMakeFiles/core_functions_loadable_extension.dir/lambda_functions.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/lambda_functions.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/core_functions/lambda_functions.cpp:407:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#core_functions#CMakeFiles#core_functions_loadable_extension.dir#lambda_functions.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  407 | } // namespace duckdb
+      | ^
+[443/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_float16.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_float16.cpp: In function ‘float duckdb::Float16ToFloat32(const uint16_t&)’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_float16.cpp:44:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_float16.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   44 | } // namespace duckdb
+      | ^
+[444/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_file_metadata_cache.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_file_metadata_cache.cpp: In destructor ‘virtual duckdb::ParquetFileMetadataCache::~ParquetFileMetadataCache()’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_file_metadata_cache.cpp:55:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_file_metadata_cache.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   55 | } // namespace duckdb
+      | ^
+[445/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/column_reader.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/column_reader.cpp: In static member function ‘static void duckdb::ConstantVector::VerifyVectorType(const duckdb::Vector&) [with T = bool]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/column_reader.cpp:911:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#column_reader.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  911 | } // namespace duckdb
+      | ^
+[446/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_crypto.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_crypto.cpp: In function ‘_BI2 std::__copy_move_backward_a2(_BI1, _BI1, _BI2) [with bool _IsMove = false; _BI1 = short int**; _BI2 = short int**]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_crypto.cpp:406:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_crypto.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  406 | } // namespace duckdb
+      | ^
+[447/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_statistics.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_statistics.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_statistics.cpp:640:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_statistics.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  640 | } // namespace duckdb
+      | ^
+[448/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_timestamp.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_timestamp.cpp: In function ‘void duckdb::Store(const T&, data_ptr_t) [with T = long unsigned int]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_timestamp.cpp:156:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_timestamp.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  156 | } // namespace duckdb
+      | ^
+[449/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_metadata.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_metadata.cpp: In function ‘_BI2 std::__copy_move_backward_a2(_BI1, _BI1, _BI2) [with bool _IsMove = false; _BI1 = short int**; _BI2 = short int**]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_metadata.cpp:945:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_metadata.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  945 | } // namespace duckdb
+      | ^
+[450/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/thrift/thrift/protocol/TProtocol.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/protocol/TProtocol.cpp: In member function ‘void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = const char*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’:
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/protocol/TProtocol.cpp:33:3: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#thrift#thrift#protocol#TProtocol.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   33 | }}} // duckdb_apache::thrift::protocol
+      |   ^
+[451/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/thrift/thrift/transport/TTransportException.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TTransportException.cpp: In destructor ‘virtual duckdb_apache::thrift::transport::TTransportException::~TTransportException()’:
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TTransportException.cpp:59:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#thrift#thrift#transport#TTransportException.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   59 | } // duckdb_apache::thrift::transport
+      | ^
+[452/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_reader.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_reader.cpp: In function ‘_BI2 std::__copy_move_backward_a2(_BI1, _BI1, _BI2) [with bool _IsMove = false; _BI1 = short int**; _BI2 = short int**]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_reader.cpp:1472:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_reader.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1472 | } // namespace duckdb
+      | ^
+[453/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_multi_file_info.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_multi_file_info.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_multi_file_info.cpp:594:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_multi_file_info.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  594 | } // namespace duckdb
+      | ^
+[454/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/snappy/snappy-sinksource.cc.o
+/root/duckdb_test/duckdb-1.4.3/third_party/snappy/snappy-sinksource.cc: In member function ‘virtual char* duckdb_snappy::UncheckedByteArraySink::GetAppendBufferVariable(size_t, size_t, char*, size_t, size_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/snappy/snappy-sinksource.cc:204:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#snappy#snappy-sinksource.cc.gcda’ profile count data file not found [-Wmissing-profile]
+  204 | }  // namespace duckdb_snappy
+      | ^
+[455/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/thrift/thrift/transport/TBufferTransports.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TBufferTransports.cpp: In member function ‘void duckdb_apache::thrift::transport::TVirtualTransport<Transport_, Super_>::consume_virt(uint32_t) [with Transport_ = duckdb_apache::thrift::transport::TMemoryBuffer; Super_ = duckdb_apache::thrift::transport::TBufferBase]’:
+/root/duckdb_test/duckdb-1.4.3/third_party/thrift/thrift/transport/TBufferTransports.cpp:139:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#thrift#thrift#transport#TBufferTransports.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  139 | } // duckdb_apache::thrift::transport
+      | ^
+[456/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/dictionary_hash.cpp.o
+[457/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/lz4/lz4.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/lz4/lz4.cpp: In function ‘char* duckdb_lz4::LZ4_slideInputBuffer(void*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/lz4/lz4.cpp:2605:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#lz4#lz4.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 2605 | }
+      | ^
+[458/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/zstd_file_system.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/zstd_file_system.cpp: In destructor ‘virtual duckdb::ZStdFile::~ZStdFile()’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/zstd_file_system.cpp:201:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#zstd_file_system.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  201 | } // namespace duckdb
+      | ^
+[459/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/memory.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/memory.cpp: In function ‘void duckdb_brotli::BrotliBootstrapFree(void*, MemoryManager*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/memory.cpp:188:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#memory.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  188 | }
+      | ^
+[460/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/snappy/snappy.cc.o
+/root/duckdb_test/duckdb-1.4.3/third_party/snappy/snappy.cc: In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = char*]’:
+/root/duckdb_test/duckdb-1.4.3/third_party/snappy/snappy.cc:4286:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#snappy#snappy.cc.gcda’ profile count data file not found [-Wmissing-profile]
+ 4286 | }  // namespace duckdb_snappy
+      | ^
+[461/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/histogram.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/histogram.cpp: In function ‘void duckdb_brotli::BrotliBuildHistogramsWithContext(const Command*, size_t, const BlockSplit*, const BlockSplit*, const BlockSplit*, const uint8_t*, size_t, size_t, uint8_t, uint8_t, const ContextType*, HistogramLiteral*, HistogramCommand*, HistogramDistance*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/histogram.cpp:94:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#histogram.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   94 | }
+      | ^
+[462/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/compound_dictionary.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compound_dictionary.cpp: In function ‘int duckdb_brotli::AttachPreparedDictionary(CompoundDictionary*, const PreparedDictionary*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compound_dictionary.cpp:209:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#compound_dictionary.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  209 | }
+      | ^
+[463/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_extension.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_extension.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_extension.cpp:1057:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_extension.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1057 | }
+      | ^
+[464/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/entropy_encode.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/entropy_encode.cpp: In function ‘void duckdb_brotli::BrotliConvertBitDepthsToSymbols(const uint8_t*, size_t, uint16_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/entropy_encode.cpp:498:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#entropy_encode.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  498 | }
+      | ^
+[465/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/command.cpp.o
+[466/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/serialize_parquet.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/serialize_parquet.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/serialize_parquet.cpp:92:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#serialize_parquet.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   92 | } // namespace duckdb
+      | ^
+[467/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/encoder_dict.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/encoder_dict.cpp: In function ‘void duckdb_brotli::BrotliDestroyManagedDictionary(ManagedDictionary*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/encoder_dict.cpp:626:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#encoder_dict.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  626 | }
+      | ^
+[468/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/backward_references_hq.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/backward_references_hq.cpp: In function ‘void duckdb_brotli::BrotliCreateHqZopfliBackwardReferences(MemoryManager*, size_t, size_t, const uint8_t*, size_t, ContextLut, const BrotliEncoderParams*, Hasher*, int*, size_t*, Command*, size_t*, size_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/backward_references_hq.cpp:933:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#backward_references_hq.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  933 | }
+      | ^
+[469/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/cluster.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/cluster.cpp: In function ‘void duckdb_brotli::BrotliClusterHistogramsDistance(MemoryManager*, const HistogramDistance*, size_t, size_t, HistogramDistance*, size_t*, uint32_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/cluster.cpp:1018:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#cluster.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1018 | })
+      | ^
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/cluster.cpp:37:17: note: in definition of macro ‘CODE’
+   37 | #define CODE(X) X
+      |                 ^
+[470/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/utf8_util.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/utf8_util.cpp: In function ‘int duckdb_brotli::BrotliIsMostlyUTF8(const uint8_t*, size_t, size_t, size_t, double)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/utf8_util.cpp:79:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#utf8_util.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   79 | }
+      | ^
+[471/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/fast_log.cpp.o
+[472/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/block_splitter.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/block_splitter.cpp: In function ‘void duckdb_brotli::BrotliSplitBlock(MemoryManager*, const Command*, size_t, const uint8_t*, size_t, size_t, const BrotliEncoderParams*, BlockSplit*, BlockSplit*, BlockSplit*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/block_splitter.cpp:1636:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#block_splitter.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1636 | }
+      | ^
+[473/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/encode.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/encode.cpp: In function ‘size_t duckdb_brotli::BrotliEncoderGetPreparedDictionarySize(const BrotliEncoderPreparedDictionary*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/encode.cpp:1982:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#encode.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1982 | }
+      | ^
+[474/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/compress_fragment_two_pass.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compress_fragment_two_pass.cpp: In function ‘void duckdb_brotli::BrotliCompressFragmentTwoPass(BrotliTwoPassArena*, const uint8_t*, size_t, int, uint32_t*, uint8_t*, int*, size_t, size_t*, uint8_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compress_fragment_two_pass.cpp:649:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#compress_fragment_two_pass.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  649 | }
+      | ^
+[475/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/bit_cost.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/bit_cost.cpp: In function ‘double duckdb_brotli::BrotliPopulationCostDistance(const HistogramDistance*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/bit_cost.cpp:405:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#bit_cost.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  405 | }
+      | ^
+[476/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/literal_cost.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/literal_cost.cpp: In function ‘void duckdb_brotli::BrotliEstimateBitCostsForLiterals(size_t, size_t, size_t, const uint8_t*, size_t*, float*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/literal_cost.cpp:174:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#literal_cost.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  174 | }
+      | ^
+[477/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/dictionary.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/dictionary.cpp: In function ‘void duckdb_brotli::BrotliSetDictionaryData(const uint8_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/dictionary.cpp:5910:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#common#dictionary.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 5910 | }
+      | ^
+[478/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/constants.cpp.o
+[479/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/parquet_writer.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_writer.cpp: In function ‘_BI2 std::__copy_move_backward_a2(_BI1, _BI1, _BI2) [with bool _IsMove = false; _BI1 = short int**; _BI2 = short int**]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/parquet_writer.cpp:1055:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#parquet_writer.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1055 | } // namespace duckdb
+      | ^
+[480/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/transform.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/transform.cpp: In function ‘int duckdb_brotli::BrotliTransformDictionaryWord(uint8_t*, const uint8_t*, int, const BrotliTransforms*, int)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/transform.cpp:285:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#common#transform.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  285 | }
+      | ^
+[481/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/platform.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/platform.cpp: In function ‘void duckdb_brotli::BrotliDefaultFreeFunc(void*, void*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/platform.cpp:24:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#common#platform.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   24 | }
+      | ^
+[482/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/context.cpp.o
+[483/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/common/shared_dictionary.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/shared_dictionary.cpp: In function ‘duckdb_brotli::BrotliSharedDictionaryInternal* duckdb_brotli::BrotliSharedDictionaryCreateInstance(brotli_alloc_func, brotli_free_func, void*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/common/shared_dictionary.cpp:515:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#common#shared_dictionary.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  515 | }
+      | ^
+[484/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/dec/state.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/state.cpp: In function ‘int duckdb_brotli::BrotliDecoderHuffmanTreeGroupInit(BrotliDecoderStateInternal*, HuffmanTreeGroup*, uint64_t, uint64_t, uint64_t)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/state.cpp:177:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#dec#state.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  177 | }
+      | ^
+[485/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/brotli_bit_stream.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/brotli_bit_stream.cpp: In function ‘void duckdb_brotli::BrotliStoreUncompressedMetaBlock(int, const uint8_t*, size_t, size_t, size_t, size_t*, uint8_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/brotli_bit_stream.cpp:1422:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#brotli_bit_stream.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1422 | }
+      | ^
+[486/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/static_dict.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/static_dict.cpp: In function ‘int duckdb_brotli::BrotliFindAllStaticDictionaryMatches(const BrotliEncoderDictionary*, const uint8_t*, size_t, size_t, uint32_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/static_dict.cpp:537:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#static_dict.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  537 | }
+      | ^
+[487/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/dec/huffman.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/huffman.cpp: In function ‘uint32_t duckdb_brotli::BrotliBuildSimpleHuffmanTable(HuffmanCode*, int, uint16_t*, uint32_t)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/huffman.cpp:336:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#dec#huffman.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  336 | }
+      | ^
+[488/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/dec/bit_reader.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/bit_reader.cpp: In function ‘int duckdb_brotli::BrotliSafeReadBits32Slow(BrotliBitReader*, uint64_t, uint64_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/bit_reader.cpp:72:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#dec#bit_reader.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   72 | }
+      | ^
+[489/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/geo_parquet.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/geo_parquet.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/geo_parquet.cpp:498:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#geo_parquet.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  498 | } // namespace duckdb
+      | ^
+[490/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/compress_fragment.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compress_fragment.cpp: In function ‘void duckdb_brotli::BrotliCompressFragmentFast(BrotliOnePassArena*, const uint8_t*, size_t, int, int*, size_t, size_t*, uint8_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/compress_fragment.cpp:792:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#compress_fragment.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  792 | }
+      | ^
+[491/582] Building CXX object test/helpers/CMakeFiles/test_helpers.dir/pid.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/helpers/pid.cpp: In function ‘int duckdb::getpid()’:
+/root/duckdb_test/duckdb-1.4.3/test/helpers/pid.cpp:15:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#helpers#CMakeFiles#test_helpers.dir#pid.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   15 | } // namespace duckdb
+      | ^
+[492/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/metablock.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/metablock.cpp: In function ‘void duckdb_brotli::BrotliOptimizeHistograms(uint32_t, MetaBlockSplit*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/metablock.cpp:1223:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#metablock.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1223 | }
+      | ^
+[493/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/dec/decode.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/decode.cpp: In function ‘void duckdb_brotli::BrotliDecoderSetMetadataCallbacks(BrotliDecoderStateInternal*, brotli_decoder_metadata_start_func, brotli_decoder_metadata_chunk_func, void*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/dec/decode.cpp:2758:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#dec#decode.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 2758 | }
+      | ^
+[494/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/column_writer.cpp.o
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/column_writer.cpp: In member function ‘bool duckdb::FloatingPointStatisticsState<SRC, T, OP>::HasNaN() [with SRC = duckdb::double_na_equal; T = double; OP = duckdb::BaseParquetOperator]’:
+/root/duckdb_test/duckdb-1.4.3/extension/parquet/column_writer.cpp:592:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#column_writer.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  592 | } // namespace duckdb
+      | ^
+[495/582] Linking CXX static library tools/sqlite3_api_wrapper/libsqlite3_api_wrapper_static.a
+[496/582] Building CXX object test/helpers/CMakeFiles/test_helpers.dir/capi_tester.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/helpers/capi_tester.cpp: In static member function ‘static void duckdb::unique_ptr<DATA_TYPE, DELETER, SAFE>::AssertNotNull(bool) [with DATA_TYPE = duckdb::CAPIResult; DELETER = std::default_delete<duckdb::CAPIResult>; bool SAFE = true]’:
+/root/duckdb_test/duckdb-1.4.3/test/helpers/capi_tester.cpp:165:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#helpers#CMakeFiles#test_helpers.dir#capi_tester.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  165 | } // namespace duckdb
+      | ^
+[497/582] Building CXX object test/extension/CMakeFiles/loadable_extension_optimizer_demo_loadable_extension.dir/loadable_extension_optimizer_demo.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/extension/loadable_extension_optimizer_demo.cpp: In member function ‘void std::_Sp_counted_ptr_inplace<_Tp, _Alloc, _Lp>::_M_destroy() [with _Tp = std::mutex; _Alloc = std::allocator<void>; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_mutex]’:
+/root/duckdb_test/duckdb-1.4.3/test/extension/loadable_extension_optimizer_demo.cpp:164:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#extension#CMakeFiles#loadable_extension_optimizer_demo_loadable_extension.dir#loadable_extension_optimizer_demo.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  164 | }
+      | ^
+[498/582] Linking CXX shared library tools/sqlite3_api_wrapper/libsqlite3_api_wrapper.so
+[499/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/parquet/parquet_types.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/parquet/parquet_types.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/third_party/parquet/parquet_types.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/parquet/parquet_types.cpp:10004:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#parquet#parquet_types.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+10004 | } // namespace
+      | ^
+[500/582] Building CXX object tools/shell/CMakeFiles/shell.dir/shell_renderer.cpp.o
+[501/582] Building CXX object test/helpers/CMakeFiles/test_helpers.dir/test_helpers.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/helpers/test_helpers.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/helpers/test_helpers.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/helpers/test_helpers.cpp:383:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#helpers#CMakeFiles#test_helpers.dir#test_helpers.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  383 | } // namespace duckdb
+      | ^
+[502/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/history.cpp.o
+[503/582] Building CXX object tools/shell/CMakeFiles/shell.dir/shell_highlight.cpp.o
+[504/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/highlighting.cpp.o
+[505/582] Building CXX object test/helpers/CMakeFiles/test_helpers.dir/test_config.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/helpers/test_config.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/helpers/test_config.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/helpers/test_config.cpp:630:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#helpers#CMakeFiles#test_helpers.dir#test_config.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  630 | } // namespace duckdb
+      | ^
+[506/582] Linking CXX shared library extension/tpch/tpch.duckdb_extension
+[507/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/linenoise-c.cpp.o
+[508/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/terminal.cpp.o
+[509/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/linenoise.cpp.o
+[510/582] Building CXX object test/extension/CMakeFiles/loadable_extension_demo_loadable_extension.dir/loadable_extension_demo.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/extension/loadable_extension_demo.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/extension/loadable_extension_demo.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/extension/loadable_extension_demo.cpp:613:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#extension#CMakeFiles#loadable_extension_demo_loadable_extension.dir#loadable_extension_demo.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  613 | }
+      | ^
+[511/582] Building CXX object tools/shell/linenoise/CMakeFiles/duckdb_linenoise.dir/rendering.cpp.o
+[512/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/test_sqlite3_api_wrapper.dir/test/test_sqlite3_udf_api_wrapper.cpp.o
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_udf_api_wrapper.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_udf_api_wrapper.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_udf_api_wrapper.cpp:384:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#tools#sqlite3_api_wrapper#CMakeFiles#test_sqlite3_api_wrapper.dir#test#test_sqlite3_udf_api_wrapper.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  384 | }
+      | ^
+[513/582] Linking CXX shared library extension/core_functions/core_functions.duckdb_extension
+[514/582] Building CXX object tools/shell/CMakeFiles/shell.dir/shell.cpp.o
+[515/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_extension_setting_autoload.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_extension_setting_autoload.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_extension_setting_autoload.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_extension_setting_autoload.cpp:31:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_extension_setting_autoload.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   31 | }
+      | ^
+[516/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_custom_allocator.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_custom_allocator.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_custom_allocator.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_custom_allocator.cpp:56:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_custom_allocator.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   56 | }
+      | ^
+[517/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_config.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_config.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_config.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_config.cpp:117:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_config.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  117 | }
+      | ^
+[518/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_api.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_api.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_api.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_api.cpp:757:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_api.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  757 | }
+      | ^
+[519/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_results.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_results.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_results.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_results.cpp:225:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_results.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  225 | }
+      | ^
+[520/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_instance_cache.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_instance_cache.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_instance_cache.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_instance_cache.cpp:231:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_instance_cache.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  231 | }
+      | ^
+[521/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_table_info.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_table_info.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_table_info.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_table_info.cpp:38:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_table_info.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   38 | }
+      | ^
+[522/582] Building CXX object extension/parquet/CMakeFiles/parquet_loadable_extension.dir/__/__/third_party/brotli/enc/backward_references.cpp.o
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/backward_references.cpp: In function ‘void duckdb_brotli::BrotliCreateBackwardReferences(size_t, size_t, const uint8_t*, size_t, ContextLut, const BrotliEncoderParams*, Hasher*, int*, size_t*, Command*, size_t*, size_t*)’:
+/root/duckdb_test/duckdb-1.4.3/third_party/brotli/enc/backward_references.cpp:3773:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#extension#parquet#CMakeFiles#parquet_loadable_extension.dir#__#__#third_party#brotli#enc#backward_references.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 3773 | }
+      | ^
+[523/582] Linking CXX shared library extension/parquet/parquet.duckdb_extension
+[524/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_reset.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_reset.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_reset.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_reset.cpp:289:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_reset.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  289 | }
+      | ^
+[525/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_prepared_api.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_prepared_api.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_prepared_api.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_prepared_api.cpp:542:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_prepared_api.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  542 | }
+      | ^
+[526/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_get_table_names.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_get_table_names.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_get_table_names.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_get_table_names.cpp:271:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_get_table_names.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  271 | }
+      | ^
+[527/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_appender_api.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_appender_api.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_appender_api.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_appender_api.cpp:290:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_appender_api.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  290 | }
+      | ^
+[528/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_pending_query.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_pending_query.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_pending_query.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_pending_query.cpp:246:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_pending_query.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  246 | }
+      | ^
+[529/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_lifecycle_hooks.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_lifecycle_hooks.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_lifecycle_hooks.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_lifecycle_hooks.cpp:165:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_lifecycle_hooks.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  165 | }
+      | ^
+[530/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_plan_serialization.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_plan_serialization.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_plan_serialization.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_plan_serialization.cpp:156:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_plan_serialization.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  156 | }
+      | ^
+[531/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_query_profiler.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_query_profiler.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_query_profiler.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_query_profiler.cpp:27:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_query_profiler.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   27 | }
+      | ^
+[532/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_dbdir.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_dbdir.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_dbdir.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_dbdir.cpp:48:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_dbdir.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   48 | }
+      | ^
+[533/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_pending_with_parameters.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_pending_with_parameters.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_pending_with_parameters.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_pending_with_parameters.cpp:135:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_pending_with_parameters.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  135 | }
+      | ^
+[534/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_uuid.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_uuid.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_uuid.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_uuid.cpp:44:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_uuid.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   44 | }
+      | ^
+[535/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_progress_bar.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_progress_bar.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_progress_bar.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_progress_bar.cpp:293:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_progress_bar.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  293 | }
+      | ^
+[536/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_bignum.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_bignum.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_bignum.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_bignum.cpp:83:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_bignum.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   83 | }
+      | ^
+[537/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_insertion_order_preserving_map.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_insertion_order_preserving_map.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_insertion_order_preserving_map.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_insertion_order_preserving_map.cpp:57:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_insertion_order_preserving_map.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   57 | }
+      | ^
+[538/582] Building CXX object tools/sqlite3_api_wrapper/CMakeFiles/test_sqlite3_api_wrapper.dir/test/test_sqlite3_api_wrapper.cpp.o
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_api_wrapper.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_api_wrapper.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/tools/sqlite3_api_wrapper/test/test_sqlite3_api_wrapper.cpp:377:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#tools#sqlite3_api_wrapper#CMakeFiles#test_sqlite3_api_wrapper.dir#test#test_sqlite3_api_wrapper.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  377 | }
+      | ^
+[539/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_windows_header_compatibility.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_windows_header_compatibility.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_windows_header_compatibility.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_windows_header_compatibility.cpp:20:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_windows_header_compatibility.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   20 | }
+      | ^
+[540/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_threads.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_threads.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_threads.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_threads.cpp:120:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_threads.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  120 | }
+      | ^
+[541/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_windows_unicode_path.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_windows_unicode_path.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_windows_unicode_path.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_windows_unicode_path.cpp:53:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_windows_unicode_path.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   53 | }
+      | ^
+[542/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_tpch_with_streaming.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_streaming.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_streaming.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_streaming.cpp:39:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_tpch_with_streaming.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   39 | }
+      | ^
+[543/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_object_cache.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_object_cache.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_object_cache.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_object_cache.cpp:58:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_object_cache.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   58 | }
+      | ^
+[544/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_read_only.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_read_only.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_read_only.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_read_only.cpp:129:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_read_only.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  129 | }
+      | ^
+[545/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_tpch_with_relations.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_relations.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_relations.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_tpch_with_relations.cpp:93:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_tpch_with_relations.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   93 | }
+      | ^
+[546/582] Building CXX object test/CMakeFiles/unittest.dir/unittest.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/unittest.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/unittest.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/unittest.cpp:81:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#CMakeFiles#unittest.dir#unittest.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   81 | }
+      | ^
+[547/582] Building CXX object test/api/CMakeFiles/test_api.dir/serialized_plans/test_plan_serialization_bwc.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/serialized_plans/test_plan_serialization_bwc.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/serialized_plans/test_plan_serialization_bwc.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/serialized_plans/test_plan_serialization_bwc.cpp:133:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#serialized_plans#test_plan_serialization_bwc.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  133 | }
+      | ^
+[548/582] Building CXX object test/catalog/CMakeFiles/test_catalog.dir/ub_test_catalog.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/catalog/ub_test_catalog.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/catalog/test_catalog_version.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/catalog/test_catalog_version.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/catalog/test_catalog_version.cpp:96:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#catalog#CMakeFiles#test_catalog.dir#ub_test_catalog.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   96 | }
+      | ^
+[549/582] Building CXX object test/memoryleak/CMakeFiles/test_memory_leak.dir/ub_test_memory_leak.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/memoryleak/ub_test_memory_leak.cpp:3:
+/root/duckdb_test/duckdb-1.4.3/test/memoryleak/test_temporary_tables.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/memoryleak/test_temporary_tables.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/memoryleak/test_temporary_tables.cpp:63:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#memoryleak#CMakeFiles#test_memory_leak.dir#ub_test_memory_leak.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   63 | }
+      | ^
+[550/582] Building CXX object test/arrow/CMakeFiles/test_arrow_roundtrip.dir/ub_test_arrow_roundtrip.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/arrow/ub_test_arrow_roundtrip.cpp:4:
+/root/duckdb_test/duckdb-1.4.3/test/arrow/arrow_move_children.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/arrow/arrow_move_children.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/arrow/arrow_move_children.cpp:146:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#arrow#CMakeFiles#test_arrow_roundtrip.dir#ub_test_arrow_roundtrip.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  146 | }
+      | ^
+[551/582] Building CXX object test/logging/CMakeFiles/test_logging.dir/ub_test_logging.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/logging/ub_test_logging.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/logging/test_logging.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/logging/test_logging.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/logging/test_logging.cpp:219:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#logging#CMakeFiles#test_logging.dir#ub_test_logging.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  219 | }
+      | ^
+[552/582] Building CXX object test/parallel_csv/CMakeFiles/test_parallel_csv.dir/ub_test_parallel_csv.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/parallel_csv/ub_test_parallel_csv.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/parallel_csv/test_parallel_csv.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/parallel_csv/test_parallel_csv.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/parallel_csv/test_parallel_csv.cpp:275:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#parallel_csv#CMakeFiles#test_parallel_csv.dir#ub_test_parallel_csv.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  275 | }
+      | ^
+[553/582] Building CXX object test/appender/CMakeFiles/test_appender.dir/ub_test_appender.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/appender/ub_test_appender.cpp:7:
+/root/duckdb_test/duckdb-1.4.3/test/appender/test_nested_appender.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/appender/test_nested_appender.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/appender/test_nested_appender.cpp:59:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#appender#CMakeFiles#test_appender.dir#ub_test_appender.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   59 | }
+      | ^
+[554/582] Building CXX object test/optimizer/CMakeFiles/test_optimizer.dir/ub_test_optimizer.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/optimizer/ub_test_optimizer.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/optimizer/union_alls.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/optimizer/union_alls.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/optimizer/union_alls.cpp:30:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#optimizer#CMakeFiles#test_optimizer.dir#ub_test_optimizer.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   30 | }
+      | ^
+[555/582] Building CXX object test/secrets/CMakeFiles/test_secrets.dir/ub_test_secrets.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/secrets/ub_test_secrets.cpp:3:
+/root/duckdb_test/duckdb-1.4.3/test/secrets/test_persistent_secret_permissions.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/secrets/test_persistent_secret_permissions.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/secrets/test_persistent_secret_permissions.cpp:104:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#secrets#CMakeFiles#test_secrets.dir#ub_test_secrets.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  104 | }
+      | ^
+[556/582] Building CXX object test/sql/filter/CMakeFiles/test_filter.dir/ub_test_filter.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/filter/ub_test_filter.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/sql/filter/filter_cache.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/filter/filter_cache.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/filter/filter_cache.cpp:41:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#filter#CMakeFiles#test_filter.dir#ub_test_filter.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   41 | }
+      | ^
+[557/582] Building CXX object test/api/adbc/CMakeFiles/test_sql_adbc.dir/ub_test_sql_adbc.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/api/adbc/ub_test_sql_adbc.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/api/adbc/test_adbc.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/adbc/test_adbc.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/adbc/test_adbc.cpp:2372:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#adbc#CMakeFiles#test_sql_adbc.dir#ub_test_sql_adbc.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 2372 | } // namespace duckdb
+      | ^
+[558/582] Building CXX object test/serialize/CMakeFiles/test_serialization.dir/ub_test_serialization.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/serialize/ub_test_serialization.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/serialize/serialization_test.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/serialize/serialization_test.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/serialize/serialization_test.cpp:266:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#serialize#CMakeFiles#test_serialization.dir#ub_test_serialization.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  266 | } // namespace duckdb
+      | ^
+[559/582] Building CXX object test/sql/function/table/CMakeFiles/test_table_function.dir/ub_test_table_function.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/function/table/ub_test_table_function.cpp:3:
+/root/duckdb_test/duckdb-1.4.3/test/sql/function/table/table_bind_replace.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/function/table/table_bind_replace.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/function/table/table_bind_replace.cpp:175:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#function#table#CMakeFiles#test_table_function.dir#ub_test_table_function.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  175 | }
+      | ^
+[560/582] Building CXX object test/sql/index/CMakeFiles/test_index.dir/ub_test_index.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/index/ub_test_index.cpp:3:
+/root/duckdb_test/duckdb-1.4.3/test/sql/index/test_art_keys.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/index/test_art_keys.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/index/test_art_keys.cpp:272:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#index#CMakeFiles#test_index.dir#ub_test_index.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  272 | }
+      | ^
+[561/582] Building CXX object test/sql/pivot/CMakeFiles/test_pivot.dir/ub_test_pivot.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/pivot/ub_test_pivot.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/sql/pivot/multi_statement_parsing.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/pivot/multi_statement_parsing.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/pivot/multi_statement_parsing.cpp:30:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#pivot#CMakeFiles#test_pivot.dir#ub_test_pivot.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   30 | }
+      | ^
+[562/582] Linking CXX shared library test/extension/loadable_extension_demo.duckdb_extension
+[563/582] Linking CXX shared library test/extension/loadable_extension_optimizer_demo.duckdb_extension
+[564/582] Building CXX object test/api/CMakeFiles/test_api.dir/test_relation_api.cpp.o
+/root/duckdb_test/duckdb-1.4.3/test/api/test_relation_api.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/test_relation_api.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/test_relation_api.cpp:1156:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#CMakeFiles#test_api.dir#test_relation_api.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+ 1156 | }
+      | ^
+[565/582] Linking CXX static library test/helpers/libtest_helpers.a
+[566/582] Building CXX object test/mbedtls/CMakeFiles/test_mbedtls.dir/ub_test_mbedtls.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/mbedtls/ub_test_mbedtls.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/mbedtls/test_mbedtls.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/mbedtls/test_mbedtls.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/mbedtls/test_mbedtls.cpp:58:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#mbedtls#CMakeFiles#test_mbedtls.dir#ub_test_mbedtls.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   58 | }
+      | ^
+[567/582] Building CXX object test/sql/storage/catalog/CMakeFiles/test_sql_storage_catalog.dir/ub_test_sql_storage_catalog.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/storage/catalog/ub_test_sql_storage_catalog.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/sql/storage/catalog/test_storage_sequences.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/storage/catalog/test_storage_sequences.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/storage/catalog/test_storage_sequences.cpp:73:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#storage#catalog#CMakeFiles#test_sql_storage_catalog.dir#ub_test_sql_storage_catalog.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   73 | }
+      | ^
+[568/582] Building CXX object test/ossfuzz/CMakeFiles/test_ossfuzz.dir/ub_test_ossfuzz.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/ossfuzz/ub_test_ossfuzz.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/ossfuzz/test_ossfuzz.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/ossfuzz/test_ossfuzz.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/ossfuzz/test_ossfuzz.cpp:50:43: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#ossfuzz#CMakeFiles#test_ossfuzz.dir#ub_test_ossfuzz.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   50 | RegisterOssfuzzTests register_ossfuzz_test;
+      |                                           ^
+[569/582] repository
+[570/582] Linking CXX executable tools/sqlite3_api_wrapper/test_sqlite3_api_wrapper
+[571/582] Building CXX object test/common/CMakeFiles/test_common.dir/ub_test_common.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/common/ub_test_common.cpp:11:
+/root/duckdb_test/duckdb-1.4.3/test/common/test_string_util.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/common/test_string_util.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/common/test_string_util.cpp:499:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#common#CMakeFiles#test_common.dir#ub_test_common.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  499 | }
+      | ^
+[572/582] Building CXX object test/sql/storage/CMakeFiles/test_sql_storage.dir/ub_test_sql_storage.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/storage/ub_test_sql_storage.cpp:6:
+/root/duckdb_test/duckdb-1.4.3/test/sql/storage/wal_torn_write.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/storage/wal_torn_write.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/storage/wal_torn_write.cpp:182:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#storage#CMakeFiles#test_sql_storage.dir#ub_test_sql_storage.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  182 | }
+      | ^
+[573/582] Building CXX object test/extension/CMakeFiles/test_extensions.dir/ub_test_extensions.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/extension/ub_test_extensions.cpp:2:
+/root/duckdb_test/duckdb-1.4.3/test/extension/test_remote_optimizer.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/extension/test_remote_optimizer.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/extension/test_remote_optimizer.cpp:158:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#extension#CMakeFiles#test_extensions.dir#ub_test_extensions.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  158 | }
+      | ^
+[574/582] Building CXX object third_party/imdb/CMakeFiles/imdb.dir/imdb.cpp.o
+[575/582] Linking CXX static library third_party/imdb/libimdb.a
+[576/582] Building CXX object test/persistence/CMakeFiles/test_persistence.dir/ub_test_persistence.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/persistence/ub_test_persistence.cpp:5:
+/root/duckdb_test/duckdb-1.4.3/test/persistence/test_sequence_crash.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/persistence/test_sequence_crash.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/persistence/test_sequence_crash.cpp:128:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#persistence#CMakeFiles#test_persistence.dir#ub_test_persistence.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  128 | }
+      | ^
+[577/582] Linking CXX executable duckdb
+[578/582] Building CXX object test/api/udf_function/CMakeFiles/test_api_udf_function.dir/ub_test_api_udf_function.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/api/udf_function/ub_test_api_udf_function.cpp:6:
+/root/duckdb_test/duckdb-1.4.3/test/api/udf_function/test_aggregate_udf.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/udf_function/test_aggregate_udf.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/udf_function/test_aggregate_udf.cpp:125:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#udf_function#CMakeFiles#test_api_udf_function.dir#ub_test_api_udf_function.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  125 | }
+      | ^
+[579/582] Building CXX object test/sql/parallelism/interquery/CMakeFiles/test_sql_interquery_parallelism.dir/ub_test_sql_interquery_parallelism.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sql/parallelism/interquery/ub_test_sql_interquery_parallelism.cpp:11:
+/root/duckdb_test/duckdb-1.4.3/test/sql/parallelism/interquery/test_default_catalog.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sql/parallelism/interquery/test_default_catalog.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sql/parallelism/interquery/test_default_catalog.cpp:148:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sql#parallelism#interquery#CMakeFiles#test_sql_interquery_parallelism.dir#ub_test_sql_interquery_parallelism.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  148 | }
+      | ^
+[580/582] Building CXX object test/sqlite/CMakeFiles/test_sqlite.dir/ub_test_sqlite.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/sqlite/ub_test_sqlite.cpp:7:
+/root/duckdb_test/duckdb-1.4.3/test/sqlite/sqllogic_test_logger.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/sqlite/sqllogic_test_logger.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/sqlite/sqllogic_test_logger.cpp:350:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#sqlite#CMakeFiles#test_sqlite.dir#ub_test_sqlite.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+  350 | } // namespace duckdb
+      | ^
+[581/582] Building CXX object test/api/capi/CMakeFiles/test_sql_capi.dir/ub_test_sql_capi.cpp.o
+In file included from /root/duckdb_test/duckdb-1.4.3/build/release/test/api/capi/ub_test_sql_capi.cpp:26:
+/root/duckdb_test/duckdb-1.4.3/test/api/capi/test_without_disabled_functions.cpp: In function ‘(static initializers for /root/duckdb_test/duckdb-1.4.3/test/api/capi/test_without_disabled_functions.cpp)’:
+/root/duckdb_test/duckdb-1.4.3/test/api/capi/test_without_disabled_functions.cpp:40:1: warning: ‘/root/duckdb_test/results/exp25_pgo/pgo_profiles/#root#duckdb_test#duckdb-1.4.3#build#release#test#api#capi#CMakeFiles#test_sql_capi.dir#ub_test_sql_capi.cpp.gcda’ profile count data file not found [-Wmissing-profile]
+   40 | }
+      | ^
+[582/582] Linking CXX executable test/unittest

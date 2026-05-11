@@ -1,0 +1,31 @@
+SpacemiT K3 X100/A100 NumPy randn(100M) 补测
+测试日期: 2026-03-18
+工具: Python 3.13, numpy 2.4.3 (pip, generic BLAS, 无 RVV 优化随机数)
+
+=== randn(float64, N=100M) ===
+X100 (cpu0 @2.4GHz): 14,458.4 ms  (0.055 GB/s 等效写带宽)
+A100 (cpu8 @2.0GHz): 14,732.1 ms  (0.054 GB/s 等效写带宽)
+A100/X100 比: 1.02× (基本相同)
+
+=== 参考：已有报告中 X100 randn(100M) = 7,734.9ms ===
+该数据由更早的 numpy 测试获得，可能使用不同 BLAS 后端或 numpy 版本。
+当前测试使用 pip numpy 2.4.3（通用 RISC-V，无 RVV Philox PRNG 加速）。
+
+=== randn(10M) 简短测试 ===
+X100:  1,353.8 ms
+A100:  1,510.8 ms
+A100/X100: 1.12×
+
+=== 其他简短测试 (N=10M) ===
+          X100      A100    A100/X100
+sum:      38.3ms    12.6ms  0.33× (A100 快 3×！)
+dot:      34.8ms    42.7ms  1.23×
+matmul(512x512): 2,451ms  19,035ms  7.77× (A100 极慢 — pip BLAS 非 RVV)
+
+注: matmul A100 极慢（7.8×）因使用 pip numpy 通用 BLAS，非实际 RVV DGEMM 性能。
+   报告 Section 8.9 已有系统 OpenBLAS (riscv64_zvl256b) 测量数据 (49-63 GFLOPS) 更具参考价值。
+
+=== 结论 ===
+- A100 randn(100M) ≈ 14,700ms（vs X100 14,458ms）→ A100/X100 = 1.02×
+- randn 是内存密集型（写入 800MB 数据），不受 BTB/IPC 差异影响
+- A100 内存带宽不低于 X100 单核，与 STREAM 测试一致

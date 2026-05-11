@@ -1,0 +1,15 @@
+=== Experiment 15: Zicbop Prefetch vs Baseline ===
+Date: CST 2026年03月04日 星期三 15时28分40秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Zicbop:   rv64gcv_zicsr_zifencei_zihintpause_zicbop_zvl256b
+Prefetch instructions emitted: 875
+
+SF     Baseline(s)        Zicbop(s)          Speedup   
+---    -----------        ---------          -------   
+SF1    31.483132          32.060314          .9819x    
+SF3    68.831639          69.431125          .9913x    
+SF10   180.711474         183.995362         .9821x    
+
+Reference experiments:
+  Exp13 Zihintntl SF1: 0.9950x (non-temporal hints bypassed cache — no help)
+  Zicbop proactively prefetches → different mechanism, may help latency hiding

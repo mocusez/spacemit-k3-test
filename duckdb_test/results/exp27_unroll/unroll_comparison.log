@@ -1,0 +1,13 @@
+=== Experiment 27: -funroll-loops vs Baseline ===
+Date: CST 2026年03月17日 星期二 22时59分57秒
+Binary size:    56M (baseline: 40M)
+V instructions: 374824 (baseline: 236205)
+
+SF     Baseline(s)        Unroll(s)          Speedup   
+---    -----------        ---------          -------   
+SF1    31.483132          35.618505          .8838x    
+SF3    68.831639          71.463974          .9631x    
+SF10   180.711474         186.127895         .9708x    
+
+Note: -funroll-loops increases binary size but reduces loop-control branches.
+On bandwidth-bound K3 TPC-H, benefit depends on IPC improvement vs cache pressure.

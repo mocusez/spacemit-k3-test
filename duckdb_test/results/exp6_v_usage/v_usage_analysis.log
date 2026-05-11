@@ -1,0 +1,114 @@
+=== Experiment 6: RVV Instruction Usage Static Analysis ===
+Date: CST 2026年03月04日 星期三 08时57分28秒
+Purpose: Verify whether DuckDB binaries actually use RISC-V V instructions
+Context: V extension showed <1% TPC-H performance improvement — why?
+
+=== Binary: /root/duckdb_test/results/exp1_compile/duckdb_gcc_full ===
+Size: 40M
+
+--- Counting RVV instructions (objdump -d) ---
+Total instructions: 8696355
+V instructions: 236205
+V instruction ratio: 2.7161%
+
+--- Sample V instructions (first 20) ---
+  11cbe4:	0c0076d7          	vsetvli	a3,zero,e8,m1,ta,ma
+  11cbea:	03040087          	vle8ff.v	v1,(s0)
+  11cbee:	621030d7          	vmseq.vi	v1,v1,0
+  11cbf6:	4218a757          	vfirst.m	a4,v1
+  11cca6:	0c0076d7          	vsetvli	a3,zero,e8,m1,ta,ma
+  11ccac:	03040087          	vle8ff.v	v1,(s0)
+  11ccb0:	621030d7          	vmseq.vi	v1,v1,0
+  11ccb8:	4218a757          	vfirst.m	a4,v1
+  11cd68:	0c0076d7          	vsetvli	a3,zero,e8,m1,ta,ma
+  11cd6e:	03040087          	vle8ff.v	v1,(s0)
+  11cd72:	621030d7          	vmseq.vi	v1,v1,0
+  11cd7a:	4218a757          	vfirst.m	a4,v1
+  11cfd2:	0c0076d7          	vsetvli	a3,zero,e8,m1,ta,ma
+  11cfd8:	03040087          	vle8ff.v	v1,(s0)
+  11cfdc:	621030d7          	vmseq.vi	v1,v1,0
+  11cfe4:	4218a757          	vfirst.m	a4,v1
+  11d196:	0c0076d7          	vsetvli	a3,zero,e8,m1,ta,ma
+  11d19c:	03040087          	vle8ff.v	v1,(s0)
+  11d1a0:	621030d7          	vmseq.vi	v1,v1,0
+  11d1a8:	4218a757          	vfirst.m	a4,v1
+(none found)
+
+vsetvli/vsetivli count: 68727 (fundamental RVV setup instruction)
+
+--- Top functions with V instructions ---
+awk: 命令行:2:             /^[0-9a-f]+ <.*>:/ { func=$0 }
+awk: 命令行:2:                                  ^ syntax error
+(none found)
+
+============================================================
+
+=== Binary: /root/duckdb_test/results/exp3_no_v_ext/duckdb_gcc_no_v ===
+Size: 40M
+
+--- Counting RVV instructions (objdump -d) ---
+Total instructions: 8450732
+V instructions: 0
+0
+
+--- Sample V instructions (first 20) ---
+(none found)
+
+vsetvli/vsetivli count: 0
+0 (fundamental RVV setup instruction)
+
+--- Top functions with V instructions ---
+awk: 命令行:2:             /^[0-9a-f]+ <.*>:/ { func=$0 }
+awk: 命令行:2:                                  ^ syntax error
+(none found)
+
+============================================================
+
+=== Binary: /root/duckdb_test/results/exp1_compile/duckdb_clang_full ===
+Size: 44M
+
+--- Counting RVV instructions (objdump -d) ---
+Total instructions: 8707103
+V instructions: 185765
+V instruction ratio: 2.1334%
+
+--- Sample V instructions (first 20) ---
+  10a5a6:	cd817057          	vsetivli	zero,2,e64,m1,ta,ma
+  10a5b0:	02057407          	vle64.v	v8,(a0)
+  10a5b6:	02097427          	vse64.v	v8,(s2)
+  10a6f8:	cd817057          	vsetivli	zero,2,e64,m1,ta,ma
+  10a702:	02057407          	vle64.v	v8,(a0)
+  10a708:	02097427          	vse64.v	v8,(s2)
+  10a77c:	cd817057          	vsetivli	zero,2,e64,m1,ta,ma
+  10a780:	02057407          	vle64.v	v8,(a0)
+  10a78c:	0209f427          	vse64.v	v8,(s3)
+  10aba6:	0c067057          	vsetvli	zero,a2,e8,m1,ta,ma
+  10abac:	02060407          	vle8.v	v8,(a2)
+  10abb4:	02050427          	vse8.v	v8,(a0)
+  10abba:	02060407          	vle8.v	v8,(a2)
+  10abdc:	02060427          	vse8.v	v8,(a2)
+  10af24:	cd817057          	vsetivli	zero,2,e64,m1,ta,ma
+  10af28:	02047407          	vle64.v	v8,(s0)
+  10af92:	020c7427          	vse64.v	v8,(s8)
+  10b046:	cd817057          	vsetivli	zero,2,e64,m1,ta,ma
+  10b04a:	0204f407          	vle64.v	v8,(s1)
+  10b056:	0205f427          	vse64.v	v8,(a1)
+(none found)
+
+vsetvli/vsetivli count: 45942 (fundamental RVV setup instruction)
+
+--- Top functions with V instructions ---
+awk: 命令行:2:             /^[0-9a-f]+ <.*>:/ { func=$0 }
+awk: 命令行:2:                                  ^ syntax error
+(none found)
+
+============================================================
+
+=== Summary ===
+Hypothesis: If V_COUNT ≈ 0, GCC/Clang auto-vectorization did not generate RVV code
+for DuckDB's hot paths — explaining the <1% performance difference.
+
+Possible reasons:
+1. DuckDB uses its own runtime SIMD dispatch (x86 SSE/AVX paths, not RISC-V V)
+2. DuckDB code structure prevents auto-vectorization (complex loops, pointer aliasing)
+3. GCC/Clang need explicit hints or intrinsics for V extension

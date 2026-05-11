@@ -1,0 +1,5 @@
+=== Quick Network Test ===
+CST 2026年03月18日 星期三 20时40分44秒
+Loopback test...
+iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused
+Network done

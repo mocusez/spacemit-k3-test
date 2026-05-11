@@ -1,0 +1,161 @@
+SpacemiT K3 X100/A100 微架构特征测量
+测试日期: 2026-03-18
+工具: GCC 15.2.0 -O2, 自编 C 程序
+硬件: X100 cpu0-7 @2.4GHz, A100 cpu8-15 @2.0GHz
+
+=== X100 (cpu0): BTB + LR/SC + I-cache ===
+
+[1] BTB 压力测试（间接分支目标数 vs ns/call）:
+  N          ns/call
+  1             4.44
+  2             4.30
+  4             4.07
+  8             4.05
+  16            3.98
+  32            3.86
+  64            3.65
+  128           3.65
+  256           3.64
+  512           3.65
+  1024          3.65
+  2048          3.71
+  4096          3.64
+  (BTB 容量 = cliff 前最大 N)
+
+[2] LR/SC 预留集大小:
+  stride(B)   SC success?
+  0           YES (in reservation)
+  1           YES (in reservation)
+  2           YES (in reservation)
+  4           YES (in reservation)
+  8           YES (in reservation)
+  16          YES (in reservation)
+  32          YES (in reservation)
+  64          YES (in reservation)
+  128         YES (in reservation)
+  256         YES (in reservation)
+  512         YES (in reservation)
+  --> 预留集 >= 512 bytes
+
+[3] I-cache NOP sled 扫描:
+  sled_KB        ns/iter
+  1                   82
+  2                  160
+  4                  315
+  8                  625
+  16                1246
+  32                2506
+  64                4991
+  128              16654  <-- I-cache cliff (3.34x)
+  256              29783
+  512              58181
+  1024            116499
+
+=== A100 (cpu8): BTB + LR/SC + I-cache ===
+
+[1] BTB 压力测试:
+  N          ns/call
+  1            13.20
+  2            13.05
+  4            12.78
+  8            12.73
+  16           12.64
+  32           12.50
+  64           12.20
+  128          12.20
+  256          12.09
+  512          11.93
+  1024         11.65
+  2048         11.61
+  4096         11.61
+  (BTB 容量 = cliff 前最大 N)
+
+[2] LR/SC 预留集大小:
+  stride(B)   SC success?
+  0           YES (in reservation)
+  ...
+  512         YES (in reservation)
+  --> 预留集 >= 512 bytes
+
+[3] I-cache NOP sled 扫描:
+  sled_KB        ns/iter
+  1                  288
+  2                  572
+  4                 1170
+  8                 2279
+  16                4555
+  32                9170
+  64               20280
+  128              40026
+  256              79295
+  512             158162
+  1024            921399  <-- I-cache cliff (5.83x)
+
+=== 分析（原始测试有局限性） ===
+
+[BTB 测试局限性 - 原始测试]
+原测试方法: N 个函数指针槽均指向同一 dummy_fn，未能施加真实 BTB 压力。
+X100/A100 均无明显 cliff — 符合预期 (BTB 总能命中唯一目标地址)。
+
+=== 修正版 BTB 测试（N 个不同地址函数，mmap）===
+测试日期: 2026-03-18
+工具: mmap PROT_EXEC, N 个独立函数（每个在不同 cache line），轮询间接调用
+
+[X100 BTB - 正确测量]
+N       ns/call
+1        13.17
+2        12.71
+4        12.72
+8        12.66
+16       12.52
+32       12.28
+64       12.24
+128      12.18
+256      12.03
+512      11.81
+1024     11.91
+2048     17.33  <-- cliff (1.45×) X100 BTB 容量 ≈ 1024 条目
+4096     17.76
+
+[A100 BTB - 正确测量]
+N       ns/call
+1        15.28
+2        15.04
+4        15.00
+8        14.99
+16       14.98
+32       14.97
+64       14.90
+128      14.62
+256      14.46
+512      14.05
+1024     20.72  <-- cliff (1.47×) A100 BTB 容量 ≈ 512 条目
+2048     21.06
+4096     20.85
+
+[BTB 结论]
+X100 BTB 容量 ≈ 1024 条目（间接调用多态分支）
+A100 BTB 容量 ≈ 512 条目 → A100 BTB 是 X100 的 1/2
+A100 Python/解释器劣势的分支预测根因：Python 活跃间接分支目标 > 512 → BTB 频繁 miss
+
+[LR/SC 预留集]
+X100 和 A100 均显示 SC 在 stride=512B 时仍然成功。
+分析: K3 LR/SC 实现仅在"另一个 hart 的 store"时撤销预留
+（同 hart store 不破坏预留）。
+RISC-V ISA spec 允许此实现方式 ("an implementation can choose...")。
+对正确并发代码无影响；预留集实际粒度可能为 64 字节 (单 cache line)，
+由对岸 hart 的 store 撤销。
+
+[I-cache 大小推断]
+X100: 1-64KB 线性扩展 (~2x/doubling), 64→128KB 出现 3.34× 跳变
+      → X100 L1-I cache ≈ 64KB
+      (datasheet 标注 32KB; 64KB 与 VLEN=1024 实测结果一致，可能含 victim cache)
+A100: 1-512KB 均线性扩展, 512→1024KB 出现 5.83× 跳变
+      → A100 有效指令缓存层次 ≥ 512KB (A100 L2 远大于 X100)
+      A100 L2 容量实测 ≥ 512KB → 与 datasheet 的 "smaller L2" 不符
+      (或 A100 L1-I+L2 联合缓存效果达 512KB)
+
+[A100 ns/call 普遍更高原因]
+X100 间接调用约 3.65-4.44ns/call，A100 约 11.61-13.20ns/call
+A100 比 X100 慢约 3x → 与 Phase 6 perf stat IPC 数据 (A100 IPC=0.36 vs X100 IPC=1.06) 完全吻合
+即便 BTB 没有压力，A100 的函数调用延迟本身就高 3x，再次确认 A100 通用计算弱点。

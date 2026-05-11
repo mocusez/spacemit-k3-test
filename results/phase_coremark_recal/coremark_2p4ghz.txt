@@ -1,0 +1,34 @@
+SpacemiT K3 CoreMark 重测（2.4GHz performance governor）
+测试日期: 2026-03-18
+工具: CoreMark 1.0 (GitHub master), GCC 15.2.0
+编译标志: -O3 -march=rv64gcb_zicond -DMULTITHREAD=8 -DUSE_PTHREAD -pthread
+频率: X100 2400MHz, A100 2000MHz (performance governor 确认)
+
+=== X100 单核（cpu0, 2.4GHz）===
+CoreMark: 16,427.10
+CoreMark/MHz: 6.84
+
+=== X100 8线程（cpu0-7, 2.4GHz）===
+CoreMark: 121,442.13 (8T)
+X100 8T 扩展比: 7.40× (效率 92.5%)
+
+=== A100 单核（cpu8, 2.0GHz，systemd-run 隔离）===
+CoreMark: 7,420.40
+CoreMark/MHz: 3.71
+A100/X100 比率: 0.45×
+注意: 原测试（15,030）因核心隔离缺陷实际在 X100 核心上运行，数据已作废。
+
+=== A100 8线程（cpu8-15, 2.0GHz，systemd-run 隔离）===
+CoreMark: 58,047.49 (8T)
+A100 8T 扩展比: 7.82× (效率 97.7%)
+
+=== 历史数据对比 ===
+原 X100 1T: 15,068 @2.2GHz → 16,427 @2.4GHz (+9%, 与频率比 1.09 吻合)
+原 A100 1T: 15,030 (错误，系 X100 核心测试) → 7,420 (A100 真实值)
+原 X100 8T: 114,286 @2.2GHz → 121,442 @2.4GHz (+6%)
+原 A100 8T: 52,288 (错误) → 58,047 (A100 正确，7.82×扩展)
+
+=== 结论 ===
+A100 分支密集整数计算仅为 X100 的 45%。
+与 BTB 容量（A100=512 vs X100=1024 条目）和 perf stat IPC（A100=0.36 vs X100=1.06）完全吻合。
+A100 多线程扩展优秀（7.82×≈线性），但绝对起点低（7420 vs 16427）。

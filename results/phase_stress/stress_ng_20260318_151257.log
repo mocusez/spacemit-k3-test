@@ -1,0 +1,34 @@
+stress-ng: info:  [1446349] setting to a 4 hours run per stressor
+stress-ng: info:  [1446349] dispatching hogs: 16 cpu, 4 vm, 4 io, 2 hdd
+stress-ng: info:  [1446349] note: boost is disabled and this may impact top performance; setting /sys/devices/system/cpu/cpufreq/boost to 1 may improve performance.
+stress-ng: info:  [1446367] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446368] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446370] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446373] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446374] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446375] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446376] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446382] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446380] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446383] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446385] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446392] io: this is a legacy I/O sync stressor, consider using iomix instead
+stress-ng: info:  [1446377] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446378] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446381] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446379] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446397] hdd: using 512MB file system space per stressor instance (total 1GB of 97.75GB available file system space)
+stress-ng: info:  [1446384] cpu: for stable load results, select a specific cpu stress method with --cpu-method other than 'all'
+stress-ng: info:  [1446386] vm: using 1.64GB per stressor instance (total 6.57GB of 26.20GB available memory)
+stress-ng: info:  [1446349] stopping 26 stressors
+stress-ng: metrc: [1446349] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [1446349]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [1446349] cpu             7936013  14400.07  72927.97     98.04       551.11         108.67
+stress-ng: metrc: [1446349] vm            421394082  14402.39  14713.36   3006.41     29258.63       23781.00
+stress-ng: metrc: [1446349] io              2120981  14400.02     13.55    476.87       147.29        4324.82
+stress-ng: metrc: [1446349] hdd            39987714  14400.03   5406.65   1377.13      2776.92        5894.60
+stress-ng: info:  [1446349] skipped: 0
+stress-ng: info:  [1446349] passed: 26: cpu (16) vm (4) io (4) hdd (2)
+stress-ng: info:  [1446349] failed: 0
+stress-ng: info:  [1446349] metrics untrustworthy: 0
+stress-ng: info:  [1446349] successful run completed in 4 hours 5.65 secs

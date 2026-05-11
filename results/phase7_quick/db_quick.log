@@ -1,0 +1,4 @@
+=== Quick Database Test ===
+CST 2026年03月18日 星期三 20时40分30秒
+/root/test-k3/scripts/quick_test_all.sh: 行 10: redis-benchmark: 未找到命令
+Redis done

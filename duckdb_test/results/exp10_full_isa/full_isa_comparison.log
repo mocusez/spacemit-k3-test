@@ -1,0 +1,10 @@
+=== Experiment 10: Full K3 ISA vs Baseline ===
+Date: CST 2026年03月04日 星期三 12时02分10秒
+Baseline: rv64gcv_zicsr_zifencei_zihintpause_zvl256b
+Full ISA: rv64gcv_zba_zbb_zbc_zbs_zicond_zvbb_zvbc_zvfh_zicsr_zifencei_zihintpause_zvl256b
+
+SF     Baseline(s)        Full_ISA(s)        Speedup   
+---    -----------        -----------        -------   
+SF1    31.483132          31.571367          .9972x    
+SF3    68.831639          68.711444          1.0017x   
+SF10   180.711474         181.203234         .9972x    

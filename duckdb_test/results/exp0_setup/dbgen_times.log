@@ -1,0 +1,11 @@
+=== TPC-H Database Generation Times ===
+Date: CST 2026年03月17日 星期二 18时03分40秒
+Binary: /root/duckdb_test/results/exp0_setup/duckdb_baseline
+
+SF     Start        Elapsed(s)   DB_Size     
+---    -----        ----------   -------     
+SF1    18:03:40     31.774       250M        
+SF3    18:04:12     81.716       754M        
+SF10   18:05:34     270.277      2.5G        
+
+Expected row counts (lineitem): SF1=6M, SF3=18M, SF10=60M

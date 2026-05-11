@@ -1,0 +1,5 @@
+.omx
+duckdb_test/results/exp25_pgo/pgo_profiles
+duckdb_test/results/exp25_pgo/duckdb_instrumented
+duckdb_test/results/exp26_pgo_fixed/pgo_profiles
+duckdb_test/results/exp26_pgo_fixed/duckdb_instrumented

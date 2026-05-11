@@ -1,0 +1,95 @@
+SpacemiT K3 ISA 扩展验证结果
+测试日期：2026-03-16
+硬件：K3-CoM260 (8x X100 @2.4GHz + 8x A100 @2.0GHz, 32GB LPDDR5 6400MT/s)
+系统：Ubuntu 26.04 dev，GCC 15.2.0，Clang 21.1.6
+
+===========================================================================
+1. /proc/cpuinfo ISA 字段
+===========================================================================
+
+X100 ISA：
+rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause
+_zihpm_zimop_zawrs_zfa_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt
+_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkb_zvkg
+_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_sdtrig_smaia_smstateen_ssaia
+_sscofpmf_sstc_svinval_svnapot_svpbmt
+
+hart isa（含 H 扩展）：rv64imafdcvh_... （Hypervisor 已确认）
+
+OpenSSL 识别的 RISC-V 能力：
+ZBA_ZBB_ZBC_ZBS_ZKT_V_ZVBB_ZVBC_ZVKB_ZVKG_ZVKNED_ZVKNHA_ZVKNHB_ZVKSED_ZVKSH
+
+===========================================================================
+2. 关键扩展验证对照表
+===========================================================================
+
+扩展           名称                    状态
+v              RVV 1.0 向量            PASS
+h              Hypervisor              PASS (hart isa)
+zba/zbb/zbc/zbs Bitmanip              PASS
+zicond         条件零操作              PASS
+zvkned         向量 AES-128/256        PASS
+zvknha/zvknhb  向量 SHA-256/512        PASS
+zvksed         向量 SM4                PASS
+zvksh          向量 SM3                PASS
+zvbb/zvbc      向量 Bitmanip/Carryless PASS
+smaia/ssaia    AIA 高级中断架构        PASS
+zfh/zvfh       半精度浮点              PASS
+svpbmt         页面内存类型            PASS
+
+===========================================================================
+3. Bitmanip 指令执行测试（程序验证）
+===========================================================================
+
+指令                    X100    A100
+clz (Zbb)              PASS    PASS
+sh1add/sh2add/sh3add   PASS    PASS
+bext/bset (Zbs)        PASS    PASS
+clmul (Zbc)            PASS    PASS
+cpop/rev8/orc.b/andn   PASS    PASS
+max/rol                PASS    PASS
+
+结果：0 failures on both X100 and A100
+
+===========================================================================
+4. RVV 向量扩展
+===========================================================================
+
+核心    实测 VLEN     向量加法  向量点积  向量最大值
+X100    1024 bit *   PASS      PASS      PASS
+A100    1024 bit     PASS      PASS      PASS
+
+* 注意：X100 实测 VLEN=1024，与 datasheet 标注的 256 不符。
+  csrr vlenb 返回 128（→ VLEN=1024位），两套核独立确认。
+  详见 reports/data_quality_issues.md §1。
+
+===========================================================================
+5. Zicond 条件操作
+===========================================================================
+
+指令                    X100    A100
+czero.eqz              PASS    PASS
+czero.nez              PASS    PASS
+条件选择 (cond?a:b)    PASS    PASS
+
+===========================================================================
+6. Hypervisor/KVM
+===========================================================================
+
+/dev/kvm 存在：YES (crw-rw----+ root kvm)
+KVM 模块加载：YES (kvm: hypervisor extension available)
+VMID 位宽：14 bits
+AIA：7 guest external interrupts
+G-stage 页表：Sv39x4
+QEMU KVM：未安装（需 apt install qemu-system-misc）
+
+===========================================================================
+7. Vector Crypto (SM4-CBC / SM3) OpenSSL speed 测试
+===========================================================================
+
+块大小    SM4-CBC (kB/s)    SM3 (kB/s)
+16B       52,627            10,037
+256B      85,329            71,677
+1024B     84,385            108,795
+8192B     85,757            128,090
+16384B    87,365            129,745

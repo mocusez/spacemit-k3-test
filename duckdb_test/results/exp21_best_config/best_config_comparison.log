@@ -1,0 +1,14 @@
+=== Experiment 21: Best Config vs Baseline ===
+Date: CST 2026年03月04日 星期三 19时47分33秒
+Best config: LTO binary + THP=always
+
+SF     Baseline(s)        Best(s)            Speedup      LTO_only     THP_only    
+---    -----------        -------            -------      --------     --------    
+SF1    31.483132          30.436321          1.0343x      1.0194x      1.0070x     
+SF3    68.831639          67.259234          1.0233x      1.0067x      1.0060x     
+SF10   180.711474         177.173243         1.0199x      .9987x       1.0094x     
+
+LTO_only = Exp17 speedup vs baseline
+THP_only = Exp18 THP=always speedup vs THP=never
+Combined > LTO*THP suggests synergistic effect
+Combined ≈ LTO*THP suggests additive/independent effects

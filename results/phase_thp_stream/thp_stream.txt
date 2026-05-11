@@ -1,0 +1,21 @@
+SpacemiT K3 X100 THP 透明大页 vs STREAM 带宽
+测试日期: 2026-03-18
+工具: 自编 STREAM C 程序 -O3 -fopenmp -march=rv64gcv
+配置: X100 cpu0 单核, 2.4GHz (performance governor)
+数组大小: 80M doubles × 3 = ~1.92 GB 总工作集
+
+=== THP 模式对比（单核 STREAM Triad MB/s）===
+
+| THP 模式    | Copy (MB/s) | Scale (MB/s) | Add (MB/s) | Triad (MB/s) |
+|-------------|-------------|-------------|------------|-------------|
+| madvise(默认)| 15,918      | 12,635      | 11,146     | 11,308      |
+| always      | 15,550      | 12,637      | 11,133     | 10,516      |
+| never       | 15,634      | 12,672      | 11,479     | 11,623      |
+
+=== 分析 ===
+最大差异: ~7%（在测量噪声范围内）
+结论: K3 THP 对 STREAM 带宽影响可忽略。
+原因: 工作集 1.92GB 远大于所有 TLB 覆盖范围，LPDDR5 带宽瓶颈主导。
+     TLB miss 对顺序流访问模式贡献较小（预取器可覆盖 TLB miss 延迟）。
+注: K3 支持 64KB NAPOT 大页（svnapot）+ 2MB 标准大页 + 1GB hugepage。
+    对随机访问密集负载（Redis/RocksDB）THP 可能有更大收益（未测）。

@@ -1,0 +1,13 @@
+=== Experiment 11: C Extension Performance Comparison ===
+Date: CST 2026年03月04日 星期三 11时18分19秒
+Hypothesis: Larger no-C binary may hurt ICache, slowing TPC-H
+
+SF     Baseline_C(s)      No-C(s)            Speedup     
+---    -------------      -------            -------     
+SF1    31.483132          33.642134          .9358x      
+SF3    68.831639          71.000858          .9694x      
+SF10   180.711474         183.614723         .9841x      
+
+Binary sizes:
+  With C:  40M (baseline)
+  No-C:    50M (+23.25% overall, +38.5%% .text)

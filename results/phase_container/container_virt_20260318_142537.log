@@ -1,0 +1,58 @@
+[14:25:37] === Container and Virtualization Testing ===
+[14:25:37] Date: CST 2026年03月18日 星期三 14时25分37秒
+[14:25:37] Host: k3
+[14:25:37] 
+[14:25:37] --- Virtualization Support ---
+[14:25:37] KVM availability:
+[14:25:37]   /dev/kvm: EXISTS
+crw-rw----+ 1 root kvm 10, 232 Mar 17 10:56 /dev/kvm
+[14:25:37]   KVM is readable
+[14:25:37] 
+[14:25:37] KVM modules:
+[14:25:37] 
+[14:25:37] CPU virtualization features:
+[14:25:37] 
+[14:25:37] --- Docker Container Support ---
+[14:25:37] Docker not installed
+[14:25:37] To install: apt install docker.io
+[14:25:37] 
+[14:25:37] --- Podman Support ---
+[14:25:37] Podman not installed
+[14:25:37] 
+[14:25:37] --- KVM Virtual Machine Test ---
+[14:25:37] qemu-system-riscv64 not installed
+[14:25:37] To install: apt install qemu-system-misc
+[14:25:37] 
+[14:25:37] --- Control Groups (cgroups) ---
+[14:25:37] Cgroup version:
+[14:25:37]   cgroup v2 detected
+[14:25:37]   Available controllers:
+cpuset cpu io memory pids misc
+[14:25:37] 
+[14:25:37] Current process cgroup:
+0::/user.slice/user-0.slice/session-539.scope
+[14:25:37] 
+[14:25:37] --- Namespaces ---
+[14:25:37] Available namespaces:
+cgroup
+ipc
+mnt
+net
+pid
+pid_for_children
+time
+time_for_children
+user
+uts
+[14:25:37] 
+[14:25:37] --- Performance: Native vs Container ---
+[14:25:37] Native sysbench CPU:
+    events per second:   289.73
+[14:25:47] 
+[14:25:47] === Container and Virtualization Testing Complete ===
+[14:25:47] Results: scripts/../results/phase_container/container_virt_20260318_142537.log
+[14:25:47] 
+[14:25:47] Next steps for full virtualization testing:
+[14:25:47] 1. Build or download RISC-V VM image
+[14:25:47] 2. Test KVM boot with: qemu-system-riscv64 -machine virt,accel=kvm ...
+[14:25:47] 3. Compare VM performance vs native

@@ -1,0 +1,14 @@
+=== Experiment 28: -Os vs Baseline vs LTO ===
+Date: CST 2026年03月17日 星期二 23时34分38秒
+Binary size:    40M
+V instructions: 235952
+Reference sizes: baseline=40M, LTO=33M, unroll=56M
+
+SF     Baseline(s)    LTO(s)         -Os(s)         vs_Base    vs_LTO    
+---    -----------    ------         -----          -------    ------    
+SF1    31.483132      N/A            33.452792      .9411x     N/Ax      
+SF3    68.831639      N/A            69.332718      .9927x     N/Ax      
+SF10   180.711474     N/A            185.573813     .9737x     N/Ax      
+
+If -Os > LTO: code size dominates (ICache > compute)
+If -Os < LTO: -O3 speed optimizations matter more than pure size

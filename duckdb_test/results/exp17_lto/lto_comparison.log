@@ -1,0 +1,15 @@
+=== Experiment 17: LTO vs Baseline ===
+Date: CST 2026年03月04日 星期三 17时05分41秒
+Baseline: GCC + march=rv64gcv_zicsr_zifencei_zihintpause_zvl256b (no LTO)
+LTO:      GCC + march=rv64gcv_zicsr_zifencei_zihintpause_zvl256b + -flto
+V instructions in LTO binary: 292774 (baseline: 236205)
+
+SF     Baseline(s)        LTO(s)             Speedup   
+---    -----------        ------             -------   
+SF1    31.483132          30.883777          1.0194x   
+SF3    68.831639          68.370941          1.0067x   
+SF10   180.711474         180.929199         .9987x    
+
+LTO binary size vs baseline:
+  Baseline: 40M
+  LTO:      33M
